@@ -1,7 +1,7 @@
 name: PicoClaw
 slug: picoclaw
-tagline: "An assistant for small single-board computers"
-description: "PicoClaw runs a personal assistant on supported single-board computers and can connect to messaging apps."
+tagline: An assistant for small single-board computers
+description: PicoClaw runs a personal assistant on supported single-board computers and can connect to messaging apps.
 language: go
 category:
   - iot
@@ -10,7 +10,7 @@ category:
 github: sipeed/picoclaw
 status: active
 tier: 1
-highlight: "Check the project’s hardware list before buying a board."
+highlight: Check the project’s hardware list before buying a board.
 emoji: 💡
 mentions:
   - type: tweet
@@ -43,17 +43,17 @@ perf:
 added: 2026-02-25T00:00:00.000Z
 github_data:
   repository_id: 1149707767
-  stars: 30106
-  forks: 4421
-  open_issues: 36
+  stars: 30213
+  forks: 4376
+  open_issues: 31
   license: MIT
   topics: []
-  last_commit: "2026-11-05T17:14:26Z"
+  last_commit: "2026-11-26T17:15:31Z"
   latest_release: v0.3.1
   latest_release_date: "2026-07-03T07:37:06Z"
   star_growth_7d: null
-  last_enriched: "2026-11-07T14:55:12.883Z"
-  last_checked: "2026-11-07T14:55:12.883Z"
+  last_enriched: "2026-12-13T02:58:02.054Z"
+  last_checked: "2026-12-13T02:58:02.054Z"
   availability: available
-quick_start: "https://github.com/sipeed/picoclaw#-quick-start-guide"
-first_task: "On your test board or computer, give the assistant two sample weather readings in chat. Ask it to calculate the change and explain which reading was warmer."
+quick_start: https://github.com/sipeed/picoclaw#-quick-start-guide
+first_task: On your test board or computer, give the assistant two sample weather readings in chat. Ask it to calculate the change and explain which reading was warmer.

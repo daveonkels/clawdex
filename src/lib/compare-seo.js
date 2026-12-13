@@ -6,7 +6,7 @@
 
 import { getProjectMomentum } from './momentum.js';
 
-const MAX_INDEXABLE_COMPARE_PAGES = 80;
+const MAX_INDEXABLE_COMPARE_PAGES = 82;
 const TOP_PROJECT_POOL = 12;
 const OPENCLAW_PAIR_RESERVE = 24;
 const MOMENTUM_PROJECT_POOL = 8;
@@ -23,6 +23,12 @@ const PROMOTED_COMPARE_SLUGS = new Set(
   [
     // Search Console: keep recurring organic landing pages stable across refreshes.
     ['hermes', 'nanobot'], ['nanobot', 'zeroclaw'], ['hermes', 'openclaw'], ['astrbot', 'hermes'],
+    ['mimiclaw', 'zclaw'], ['astrbot', 'langbot'],
+    // Preserve published URLs as platform coverage and scoring change.
+    ['esp-claw', 'openclaw'], ['hermes', 'openfang'], ['kai', 'openclaw'],
+    ['openhuman', 'qwenpaw'],
+    ['gogogot', 'hermes'], ['astrbot', 'grip-ai'], ['grip-ai', 'hermes'],
+    ['clawsync', 'hermes'], ['hermes', 'poco-agent'],
     ['zeroclaw', 'nullclaw'],
     ['ironclaw', 'secure-openclaw'],
     ['ironclaw', 'moltis'],

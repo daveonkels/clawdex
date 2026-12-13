@@ -1,6 +1,6 @@
 name: Lilium AI
 slug: liliumai
-tagline: "An assistant for browser and desktop tasks"
+tagline: An assistant for browser and desktop tasks
 description: Personal AI agent framework for autonomous computer control. Features browser automation, shell execution, sub-agent spawning, voice-to-action via Whisper, and omni-channel support including WeChat, Feishu, DingTalk, Telegram, WhatsApp, and Discord. RAG knowledge base with SQLite/LanceDB memory.
 language: javascript
 category:
@@ -21,8 +21,8 @@ added: "2026-03-07"
 github_data:
   repository_id: 1158869187
   stars: 93
-  forks: 12
-  open_issues: 0
+  forks: 13
+  open_issues: 1
   license: MIT
   topics:
     - agent-framework
@@ -46,8 +46,8 @@ github_data:
   latest_release: null
   latest_release_date: null
   star_growth_7d: null
-  last_enriched: "2026-11-07T14:55:12.883Z"
-  last_checked: "2026-11-07T14:55:12.883Z"
+  last_enriched: "2026-12-13T02:58:02.054Z"
+  last_checked: "2026-12-13T02:58:02.054Z"
   availability: available
-quick_start: "https://github.com/beidald/liliumai#installation"
-first_task: "Open a public information page in a test browser. Ask the agent to read its heading and find the contact section, leaving forms and sign-ins untouched."
+quick_start: https://github.com/beidald/liliumai#installation
+first_task: Open a public information page in a test browser. Ask the agent to read its heading and find the contact section, leaving forms and sign-ins untouched.

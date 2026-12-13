@@ -31,6 +31,11 @@ export const GET: APIRoute = async ({ props }) => {
   out.push('');
   out.push(notes?.about ?? p.description);
   out.push('');
+  if (notes?.setupNote) {
+    const note = notes.setupNote;
+    out.push('## ' + note.question, '', note.answer, '', note.example, '', note.troubleshooting, '',
+      ...note.sources.map(s => `- [${s.text}](${s.url})`), '');
+  }
   if (notes) {
     out.push(`**Highlight:** ${notes.highlight}`, '', '## Editorial Take', '', notes.take, '');
     if (notes.source) out.push(`[${notes.source.text}](${notes.source.url})`, '');

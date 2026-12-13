@@ -1,7 +1,7 @@
 name: ApexClaw
 slug: apexclaw
 tagline: AI assistant that lives in your Telegram
-description: "ApexClaw was cataloged as a Telegram assistant for browsing and working with files."
+description: ApexClaw was cataloged as a Telegram assistant for browsing and working with files.
 language: go
 category:
   - multi-platform
@@ -10,7 +10,7 @@ category:
 github: AmarnathCJD/ApexClaw
 status: active
 tier: 3
-highlight: "The last accessible project description listed messaging, browser and file tools."
+highlight: The last accessible project description listed messaging, browser and file tools.
 emoji: 🐾
 platform:
   - server
@@ -44,4 +44,4 @@ github_data:
   star_growth_7d: null
   last_enriched: "2026-07-18T22:44:36.495Z"
   availability: unavailable
-  last_checked: "2026-11-07T14:55:12.883Z"
+  last_checked: "2026-12-13T02:58:02.054Z"

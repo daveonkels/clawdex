@@ -1,20 +1,21 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import DataStamp from '../../components/DataStamp.astro';
+import { comparisonGuides } from '../../lib/comparison-guides';
 import { archiveNotice } from '../../lib/agent-choice';
 import { loadProjects } from '../../lib/projects';
 import { comparisonRows, getFeaturedComparePairs, getIndexableComparePairs, loadLeaderboard } from '../../lib/compare';
 
-const projects = await loadProjects();
+const projects = (await loadProjects()).sort((a,b) => a.name.localeCompare(b.name));
 const projectMap = new Map(projects.map((project) => [project.slug, project]));
 const indexablePairs = getIndexableComparePairs(projects);
-const featuredPairs = getFeaturedComparePairs(projects, 24);
+const featuredPairs = getFeaturedComparePairs(projects, 24).filter(pair => !comparisonGuides[pair.canonical]);
 const openclawPairs = featuredPairs.filter((pair) => pair.slugA === 'openclaw' || pair.slugB === 'openclaw').slice(0, 12);
 const editorialPairs = featuredPairs.filter((pair) => pair.slugA !== 'openclaw' && pair.slugB !== 'openclaw').slice(0, 12);
 
 // All remaining indexable pairs not in featured sections (for the full directory)
 const featuredSlugs = new Set([...openclawPairs, ...editorialPairs].map(p => p.canonical));
-const remainingPairs = indexablePairs.filter(p => !featuredSlugs.has(p.canonical));
+const remainingPairs = indexablePairs.filter(p => !featuredSlugs.has(p.canonical) && !comparisonGuides[p.canonical]);
 
 const { entries: leaderboard, generated } = loadLeaderboard();
 const entries = new Map(leaderboard.map(e => [e.slug,e]));
@@ -28,20 +29,17 @@ const clientProjects = Object.fromEntries(
   projects.map((project) => [
     project.slug,
     {
-      slug: project.slug,
       name: project.name,
-      emoji: project.emoji,
       tagline: project.tagline,
       archive: archiveNotice(project),
-      rows: comparisonRows(project, project, entries.get(project.slug) || null, entries.get(project.slug) || null)
-        .map(r=>({label:r.label, detail:r.detail, value:r.values[0]})),
+      rows: Object.fromEntries(comparisonRows(project, project, entries.get(project.slug) || null, entries.get(project.slug) || null)
+        .map(r => [r.label, r.values[0]])),
     },
   ]),
 );
 
-const year = new Date().getFullYear();
-const pageTitle = `Compare OpenClaw Alternatives Side by Side (${year}) — Curated Matchups & Tool | Shelldex`;
-const pageDescription = `Compare any two projects in the OpenClaw ecosystem. Shelldex publishes ${indexablePairs.length} featured comparisons and provides an on-page tool for every other matchup across ${projects.length} tracked projects.`;
+const pageTitle = 'Compare AI agents and OpenClaw alternatives | Shelldex';
+const pageDescription = 'Choose two AI agents to compare their setup, model support and GitHub activity. Try a sample task with Hermes, Nanobot, NanoClaw or an ESP32 assistant.';
 ---
 
 <Layout title={pageTitle} description={pageDescription}>
@@ -79,29 +77,29 @@ const pageDescription = `Compare any two projects in the OpenClaw ecosystem. She
       <p class="text-lg text-ledger-muted max-w-3xl">Pick two agents to see what they do, where they run and how their repositories compare. You can also browse {indexablePairs.length} featured comparisons.</p>
       <DataStamp date={generated} />
     </header>
-    <div class="rounded-2xl border border-ledger-border bg-ledger-surface p-6 mb-12">
+    <div id="quick-compare" class="scroll-mt-24 rounded-2xl border border-ledger-border bg-ledger-surface p-6 mb-12">
       <h2 class="text-ledger-text mb-4">Quick Compare</h2>
       <div class="flex flex-col sm:flex-row items-stretch sm:items-end gap-4">
-        <div class="flex-1">
-          <label for="compare-a" class="block text-sm text-ledger-faint mb-1.5">Project A</label>
+        <div class="flex-1 min-w-0">
+          <label for="compare-a" class="block text-sm text-ledger-faint mb-1.5">First agent</label>
           <select
             id="compare-a"
             class="w-full bg-ledger-surface border border-ledger-border text-ledger-muted text-sm rounded-lg px-3 py-2.5 focus:border-ledger-red/50 focus:outline-none"
           >
-            <option value="">Select a project...</option>
+            <option value="">Select an agent…</option>
             {projects.map((project) => (
               <option value={project.slug}>{project.emoji} {project.name}</option>
             ))}
           </select>
         </div>
         <span class="text-ledger-faint font-display font-bold text-center sm:pb-2.5">vs</span>
-        <div class="flex-1">
-          <label for="compare-b" class="block text-sm text-ledger-faint mb-1.5">Project B</label>
+        <div class="flex-1 min-w-0">
+          <label for="compare-b" class="block text-sm text-ledger-faint mb-1.5">Second agent</label>
           <select
             id="compare-b"
             class="w-full bg-ledger-surface border border-ledger-border text-ledger-muted text-sm rounded-lg px-3 py-2.5 focus:border-ledger-red/50 focus:outline-none"
           >
-            <option value="">Select a project...</option>
+            <option value="">Select an agent…</option>
             {projects.map((project) => (
               <option value={project.slug}>{project.emoji} {project.name}</option>
             ))}
@@ -120,7 +118,17 @@ const pageDescription = `Compare any two projects in the OpenClaw ecosystem. She
       </p>
     </div>
 
-    <div id="compare-results" class="hidden mb-12"></div>
+    <div id="compare-results" class="hidden mb-12 scroll-mt-24" aria-live="polite"></div>
+
+    <section aria-labelledby="comparison-guides" class="mb-10">
+      <h2 id="comparison-guides" class="mb-3">Start with a practical comparison</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {indexablePairs.filter(pair => comparisonGuides[pair.canonical]).map(pair => <a href={`/compare/${pair.canonical}/`} class="block rounded-xl border border-ledger-border bg-ledger-surface p-4">
+          <h3 class="underline">{pairLabel(pair.slugA, pair.slugB)}</h3>
+          <p class="text-sm text-ledger-muted mt-2">{comparisonGuides[pair.canonical].description}</p>
+        </a>)}
+      </div>
+    </section>
 
     <section class="mb-12">
       <div class="flex items-center justify-between gap-4 mb-6">
@@ -226,12 +234,8 @@ const pageDescription = `Compare any two projects in the OpenClaw ecosystem. She
       }
 
       function metrics(a, b) {
-        var labels = Array.from(new Set(a.rows.concat(b.rows).map(row => row.label)));
-        return labels.map(label => {
-          var left = a.rows.find(row => row.label === label);
-          var right = b.rows.find(row => row.label === label);
-          return [label, left?.value || '—', right?.value || '—'];
-        });
+        var labels = new Set([...Object.keys(a.rows), ...Object.keys(b.rows)]);
+        return Array.from(labels, label => [label, a.rows[label] ?? '—', b.rows[label] ?? '—']);
       }
 
       function renderComparison(aSlug, bSlug) {
@@ -248,7 +252,7 @@ const pageDescription = `Compare any two projects in the OpenClaw ecosystem. She
         var archives = [a.archive, b.archive].filter(Boolean).map(function (notice) {
           return '<p class="text-sm font-medium my-2">' + esc(notice) + '</p>';
         }).join('');
-        var lines = [a, b].filter(project => !project.archive).map(project => project.name + " — " + project.tagline);
+        var lines = [aSlug, bSlug].filter(slug => !projects[slug].archive);
         var rows = metrics(a, b).map(function (row) {
           return '<tr class="border-b border-ledger-border">' +
             '<td class="px-4 py-3 text-ledger-faint">' + esc(row[0]) + '</td>' +
@@ -258,8 +262,8 @@ const pageDescription = `Compare any two projects in the OpenClaw ecosystem. She
         }).join('');
 
         var summary = lines.length
-          ? '<ul class="space-y-2">' + lines.map(function (line) {
-              return '<li class="flex items-start gap-2 text-sm text-ledger-muted"><span class="text-ledger-red mt-0.5">+</span><span>' + esc(line) + '</span></li>';
+          ? '<ul class="space-y-2">' + lines.map(function (slug) {
+              return '<li><a class="underline" href="/projects/' + encodeURIComponent(slug) + '/">' + esc(projects[slug].name) + '</a> — ' + esc(projects[slug].tagline) + '</li>';
             }).join('') + '</ul>'
           : '<p class="text-sm text-ledger-faint">Both entries are historical.</p>';
 
@@ -269,9 +273,9 @@ const pageDescription = `Compare any two projects in the OpenClaw ecosystem. She
               '<div>' +
                 '<h2 class="text-ledger-text mb-2">' + esc(a.name + ' vs ' + b.name) + '</h2>' + archives +
               '</div>' +
-              '<a href="' + compareHref(aSlug, bSlug) + '" class="sd-secondary">' +
-                (hasLandingPage ? 'View full comparison' : 'Share this comparison') +
-              '</a>' +
+              (hasLandingPage
+                ? '<a href="' + compareHref(aSlug, bSlug) + '" class="sd-secondary">View full comparison</a>'
+                : '<button type="button" class="sd-secondary" id="copy-link">Copy link</button>') +
             '</div>' +
             '<div class="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-5">' +
               '<div class="rounded-xl border border-ledger-border overflow-x-auto">' +
@@ -289,6 +293,21 @@ const pageDescription = `Compare any two projects in the OpenClaw ecosystem. She
           '</div>';
 
         results.classList.remove('hidden');
+        const copy = results.querySelector('#copy-link');
+        copy?.addEventListener('click', async () => {
+          const url = new URL(compareHref(aSlug, bSlug), location.origin).href;
+          try {
+            await navigator.clipboard.writeText(url);
+            copy.textContent = 'Link copied';
+          } catch {
+            const link = document.createElement('input');
+            link.readOnly = true;
+            link.setAttribute('aria-label', 'Comparison link to copy');
+            link.value = url;
+            copy.replaceWith(link);
+            link.select();
+          }
+        });
       }
 
       function updateButtonState() {
@@ -312,8 +331,17 @@ const pageDescription = `Compare any two projects in the OpenClaw ecosystem. She
         }
       }
 
-      selectA.addEventListener('change', updateButtonState);
-      selectB.addEventListener('change', updateButtonState);
+      function selectionChanged() {
+        results.classList.add('hidden');
+        results.replaceChildren();
+        const url = new URL(location.href);
+        url.searchParams.delete('a');
+        url.searchParams.delete('b');
+        history.replaceState({}, '', url);
+        updateButtonState();
+      }
+      selectA.addEventListener('change', selectionChanged);
+      selectB.addEventListener('change', selectionChanged);
 
       btn.addEventListener('click', function () {
         var a = selectA.value;
@@ -337,12 +365,12 @@ const pageDescription = `Compare any two projects in the OpenClaw ecosystem. She
       var params = new URL(window.location.href).searchParams;
       var initialA = params.get('a');
       var initialB = params.get('b');
-      if (initialA && projects[initialA]) selectA.value = initialA;
-      if (initialB && projects[initialB]) selectB.value = initialB;
+      if (initialA && Object.hasOwn(projects, initialA)) selectA.value = initialA;
+      if (initialB && Object.hasOwn(projects, initialB)) selectB.value = initialB;
       updateButtonState();
 
-      if (initialA && initialB && initialA !== initialB) {
-        renderComparison(initialA, initialB);
+      if (!btn.disabled) {
+        renderComparison(selectA.value, selectB.value);
       }
     })();
   </script>

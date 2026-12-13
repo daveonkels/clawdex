@@ -1,7 +1,7 @@
 name: ZeroClaw
 slug: zeroclaw
-tagline: "A Rust assistant with a choice of model providers"
-description: "ZeroClaw packages a personal assistant as a Rust binary. It supports multiple model providers and messaging channels."
+tagline: A Rust assistant with a choice of model providers
+description: ZeroClaw packages a personal assistant as a Rust binary. It supports multiple model providers and messaging channels.
 language: rust
 category:
   - performance
@@ -9,7 +9,7 @@ category:
 github: zeroclaw-labs/zeroclaw
 status: active
 tier: 1
-highlight: "Its setup guide covers macOS, Windows and Linux."
+highlight: Its setup guide covers macOS, Windows and Linux.
 emoji: 🦀
 mentions:
   - type: tweet
@@ -40,25 +40,30 @@ ecosystem_role: reimplementation
 added: 2026-02-25T00:00:00.000Z
 github_data:
   repository_id: 1156956890
-  stars: 33153
-  forks: 4998
-  open_issues: 1160
+  stars: 33758
+  forks: 5086
+  open_issues: 1272
   license: Apache-2.0
   topics:
     - agent
     - agentic
     - ai
+    - ai-assistant
+    - hermes-agent
     - infra
+    - llm
     - ml
     - openclaw
     - os
+    - rust
+    - self-hosted
     - zeroclaw
-  last_commit: "2026-11-06T23:38:31Z"
-  latest_release: v0.8.7
-  latest_release_date: "2026-10-27T22:50:03Z"
+  last_commit: "2026-12-13T02:45:08Z"
+  latest_release: v0.9.0
+  latest_release_date: "2026-11-12T02:02:49Z"
   star_growth_7d: null
-  last_enriched: "2026-11-07T14:55:12.883Z"
-  last_checked: "2026-11-07T14:55:12.883Z"
+  last_enriched: "2026-12-13T02:58:02.054Z"
+  last_checked: "2026-12-13T02:58:02.054Z"
   availability: available
-quick_start: "https://github.com/zeroclaw-labs/zeroclaw#quick-start"
-first_task: "Give the assistant a short list of sample chores with one missing date. Ask it for a dated plan that flags the missing detail, then check it before scheduling anything."
+quick_start: https://github.com/zeroclaw-labs/zeroclaw#quick-start
+first_task: Give the assistant a short list of sample chores with one missing date. Ask it for a dated plan that flags the missing detail, then check it before scheduling anything.

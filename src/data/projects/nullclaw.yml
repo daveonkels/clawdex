@@ -1,7 +1,7 @@
 name: NullClaw
 slug: nullclaw
-tagline: "A Zig agent for machines with limited memory"
-description: "NullClaw packages its personal assistant as a Zig binary for supported operating systems and devices."
+tagline: A Zig agent for machines with limited memory
+description: NullClaw packages its personal assistant as a Zig binary for supported operating systems and devices.
 language: zig
 category:
   - performance
@@ -10,7 +10,7 @@ category:
 github: nullclaw/nullclaw
 status: active
 tier: 1
-highlight: "The project publishes size and startup measurements for particular builds."
+highlight: The project publishes size and startup measurements for particular builds.
 emoji: 🦞
 platform:
   - server
@@ -25,9 +25,9 @@ integration_count: 22
 added: 2026-02-26T00:00:00.000Z
 github_data:
   repository_id: 1159542259
-  stars: 8206
-  forks: 961
-  open_issues: 109
+  stars: 8257
+  forks: 969
+  open_issues: 114
   license: MIT
   topics:
     - ai
@@ -38,8 +38,8 @@ github_data:
   latest_release: v2026.5.29
   latest_release_date: "2026-05-29T13:41:10Z"
   star_growth_7d: null
-  last_enriched: "2026-11-07T14:55:12.883Z"
-  last_checked: "2026-11-07T14:55:12.883Z"
+  last_enriched: "2026-12-13T02:58:02.054Z"
+  last_checked: "2026-12-13T02:58:02.054Z"
   availability: available
-quick_start: "https://github.com/nullclaw/nullclaw#quick-start"
-first_task: "In the local agent chat, paste a short mock delivery note. Ask for the delivery window and the sentence that supports it. Check whether your chosen model gets both right."
+quick_start: https://github.com/nullclaw/nullclaw#quick-start
+first_task: In the local agent chat, paste a short mock delivery note. Ask for the delivery window and the sentence that supports it. Check whether your chosen model gets both right.

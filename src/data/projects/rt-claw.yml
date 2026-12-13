@@ -1,7 +1,7 @@
 name: RT-Claw
 slug: rt-claw
-tagline: "A C assistant for small devices"
-description: "RT-Claw is a C assistant for supported embedded devices. Check the hardware list and toolchain before starting."
+tagline: A C assistant for small devices
+description: RT-Claw is a C assistant for supported embedded devices. Check the hardware list and toolchain before starting.
 language: c
 category:
   - lightweight
@@ -20,7 +20,7 @@ ecosystem_role: alternative
 added: 2026-03-28T00:00:00.000Z
 github_data:
   repository_id: 1179025718
-  stars: 13
+  stars: 14
   forks: 3
   open_issues: 12
   license: MIT
@@ -29,8 +29,8 @@ github_data:
   latest_release: v0.2.0
   latest_release_date: "2026-03-21T01:16:41Z"
   star_growth_7d: null
-  last_enriched: "2026-11-07T14:55:12.883Z"
-  last_checked: "2026-11-07T14:55:12.883Z"
+  last_enriched: "2026-12-13T02:58:02.054Z"
+  last_checked: "2026-12-13T02:58:02.054Z"
   availability: available
-quick_start: "https://github.com/gevico/rt-claw#quick-start"
-first_task: "Using its supported emulator or test board, ask it to store a harmless nickname in memory, then ask it to list its saved memories and find the nickname."
+quick_start: https://github.com/gevico/rt-claw#quick-start
+first_task: Using its supported emulator or test board, ask it to store a harmless nickname in memory, then ask it to list its saved memories and find the nickname.

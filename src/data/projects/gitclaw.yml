@@ -1,8 +1,8 @@
-name: "GitAgent"
+name: GitAgent
 slug: gitclaw
-tagline: "A terminal agent with version-controlled instructions"
-description: "GitAgent ships a Rust command-line program. Give it a task in a folder and it can read and edit files, run commands and report the result. Agent instructions and skills can be kept in version control."
-language: "rust"
+tagline: A terminal agent with version-controlled instructions
+description: GitAgent ships a Rust command-line program. Give it a task in a folder and it can read and edit files, run commands and report the result. Agent instructions and skills can be kept in version control.
+language: rust
 category:
   - framework
   - self-hosted
@@ -10,7 +10,7 @@ category:
 github: open-gitagent/gitagent
 status: active
 tier: 3
-highlight: "The project README includes a runnable example for a task in a folder."
+highlight: The project README includes a runnable example for a task in a folder.
 emoji: 🐙
 platform:
   - cli
@@ -21,9 +21,9 @@ ecosystem_role: alternative
 added: "2026-03-06"
 github_data:
   repository_id: 1172540122
-  stars: 744
-  forks: 145
-  open_issues: 61
+  stars: 761
+  forks: 146
+  open_issues: 62
   license: MIT
   topics:
     - ai-agents
@@ -32,12 +32,12 @@ github_data:
     - llm
     - openclaw
     - personal
-  last_commit: "2026-11-03T17:40:23Z"
-  latest_release: v2.2.0
-  latest_release_date: "2026-08-20T06:54:09Z"
+  last_commit: "2026-11-08T16:10:24Z"
+  latest_release: v3.0.0
+  latest_release_date: "2026-11-08T16:15:46Z"
   star_growth_7d: null
-  last_enriched: "2026-11-07T14:55:12.883Z"
-  last_checked: "2026-11-07T14:55:12.883Z"
+  last_enriched: "2026-12-13T02:58:02.054Z"
+  last_checked: "2026-12-13T02:58:02.054Z"
   availability: available
-quick_start: "https://github.com/open-gitagent/gitagent#install"
-first_task: "In a temporary folder with a README and sample notes, ask which file explains how to start the project. Ask for the filename and supporting line with no edits."
+quick_start: https://github.com/open-gitagent/gitagent#install
+first_task: In a temporary folder with a README and sample notes, ask which file explains how to start the project. Ask for the filename and supporting line with no edits.

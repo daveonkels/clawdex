@@ -1,7 +1,7 @@
 name: TinyClaw
 slug: tinyclaw
-tagline: "A personal companion with configurable personality"
-description: "TinyClaw is a personal AI companion. The project calls its personality system Heartware."
+tagline: A personal companion with configurable personality
+description: TinyClaw is a personal AI companion. The project calls its personality system Heartware.
 language: typescript
 category:
   - companion
@@ -9,7 +9,7 @@ category:
 github: warengonzaga/tinyclaw
 status: active
 tier: 3
-highlight: "You can customize the personality of the companion."
+highlight: You can customize the personality of the companion.
 emoji: 💖
 platform:
   - server
@@ -18,9 +18,9 @@ ecosystem_role: derivative
 added: 2026-02-25T00:00:00.000Z
 github_data:
   repository_id: 1149416595
-  stars: 297
+  stars: 302
   forks: 37
-  open_issues: 10
+  open_issues: 16
   license: GPL-3.0
   topics:
     - ai
@@ -33,12 +33,12 @@ github_data:
     - nanoclaw
     - openclaw
     - tinyclaw
-  last_commit: "2026-11-07T09:45:15Z"
+  last_commit: "2026-12-07T16:23:51Z"
   latest_release: v2.0.0
   latest_release_date: "2026-02-22T14:32:44Z"
   star_growth_7d: null
-  last_enriched: "2026-11-07T14:55:12.883Z"
-  last_checked: "2026-11-07T14:55:12.883Z"
+  last_enriched: "2026-12-13T02:58:02.054Z"
+  last_checked: "2026-12-13T02:58:02.054Z"
   availability: available
-quick_start: "https://github.com/warengonzaga/tinyclaw#-quick-start"
-first_task: "Tell the companion a fictional name and a preferred greeting. In a later conversation ask it to use them, then check which details it recalled correctly."
+quick_start: https://github.com/warengonzaga/tinyclaw#-quick-start
+first_task: Tell the companion a fictional name and a preferred greeting. In a later conversation ask it to use them, then check which details it recalled correctly.

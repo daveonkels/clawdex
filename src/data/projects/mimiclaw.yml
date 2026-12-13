@@ -1,7 +1,7 @@
 name: MimiClaw
 slug: mimiclaw
-tagline: "A personal assistant that runs on an ESP32-S3 board"
-description: "MimiClaw runs on an ESP32-S3 and connects to a model service to process requests."
+tagline: A personal assistant that runs on an ESP32-S3 board
+description: MimiClaw runs on an ESP32-S3 and connects to a model service to process requests.
 language: c
 category:
   - embedded
@@ -9,18 +9,19 @@ category:
 github: memovai/mimiclaw
 status: experimental
 tier: 1
-highlight: "The project lists the supported hardware and setup steps."
+highlight: The project lists the supported hardware and setup steps.
 emoji: 🦾
 platform:
   - embedded
+  - messaging
 requires_llm: true
 ecosystem_role: reimplementation
 added: 2026-02-25T00:00:00.000Z
 github_data:
   repository_id: 1149403151
-  stars: 5820
-  forks: 894
-  open_issues: 110
+  stars: 5852
+  forks: 900
+  open_issues: 112
   license: MIT
   topics:
     - ai
@@ -31,12 +32,12 @@ github_data:
     - muse
     - openclaw
     - personal-agent
-  last_commit: "2026-10-04T06:40:28Z"
+  last_commit: "2026-12-04T14:14:54Z"
   latest_release: v0.1.1
   latest_release_date: "2026-03-17T04:25:41Z"
   star_growth_7d: null
-  last_enriched: "2026-11-07T14:55:12.883Z"
-  last_checked: "2026-11-07T14:55:12.883Z"
+  last_enriched: "2026-12-13T02:58:02.054Z"
+  last_checked: "2026-12-13T02:58:02.054Z"
   availability: available
-quick_start: "https://github.com/memovai/mimiclaw#quick-start"
-first_task: "In your own Telegram chat with the board, ask it to remember a made-up label such as “fern bench.” Start another conversation and ask it to recall the label."
+quick_start: https://github.com/memovai/mimiclaw#quick-start
+first_task: In your own Telegram chat with the board, ask it to remember a made-up label such as “fern bench.” Start another conversation and ask it to recall the label.

@@ -1,7 +1,7 @@
 name: ZClaw
 slug: zclaw
-tagline: "An assistant for an ESP32 microcontroller"
-description: "zclaw runs on supported ESP32 boards. It can schedule tasks and use the board’s input and output pins."
+tagline: An assistant for an ESP32 microcontroller
+description: zclaw runs on supported ESP32 boards. It can schedule tasks and use the board’s input and output pins.
 language: c
 category:
   - embedded
@@ -14,6 +14,7 @@ highlight: 888 KiB firmware — runs on ESP32, not a server
 emoji: 🔌
 platform:
   - embedded
+  - messaging
 requires_llm: true
 ecosystem_role: alternative
 perf:
@@ -21,8 +22,8 @@ perf:
 added: "2026-03-02"
 github_data:
   repository_id: 1159494869
-  stars: 2241
-  forks: 193
+  stars: 2247
+  forks: 191
   open_issues: 11
   license: MIT
   topics: []
@@ -30,8 +31,8 @@ github_data:
   latest_release: v2.13.0
   latest_release_date: "2026-03-22T07:08:28Z"
   star_growth_7d: null
-  last_enriched: "2026-11-07T14:55:12.883Z"
-  last_checked: "2026-11-07T14:55:12.883Z"
+  last_enriched: "2026-12-13T02:58:02.054Z"
+  last_checked: "2026-12-13T02:58:02.054Z"
   availability: available
-quick_start: "https://github.com/tnm/zclaw#quick-start"
-first_task: "On a test board, ask it to store a harmless label for the device and read it back. Check the label before enabling timers or changing any pins."
+quick_start: https://github.com/tnm/zclaw#quick-start
+first_task: On a test board, ask it to store a harmless label for the device and read it back. Check the label before enabling timers or changing any pins.

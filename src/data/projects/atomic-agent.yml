@@ -20,9 +20,9 @@ mcp_support: true
 added: "2026-11-07"
 github_data:
   repository_id: 1217416768
-  stars: 3355
-  forks: 278
-  open_issues: 156
+  stars: 3638
+  forks: 309
+  open_issues: 35
   license: MIT
   topics:
     - agents
@@ -44,12 +44,12 @@ github_data:
     - playwright
     - tui
     - typescript
-  last_commit: "2026-11-06T14:29:19Z"
-  latest_release: v0.6.13
-  latest_release_date: "2026-10-28T18:55:03Z"
+  last_commit: "2026-12-09T13:34:54Z"
+  latest_release: v0.12.0
+  latest_release_date: "2026-12-08T21:13:56Z"
   star_growth_7d: null
-  last_enriched: "2026-11-07T14:55:12.883Z"
-  last_checked: "2026-11-07T14:55:12.883Z"
+  last_enriched: "2026-12-13T02:58:02.054Z"
+  last_checked: "2026-12-13T02:58:02.054Z"
   availability: available
-quick_start: "https://github.com/AtomicBot-ai/atomic-agent#quick-install"
-first_task: "Using the local model option, give it a folder with two short notes. Ask which note mentions a deadline and have it quote the supporting line."
+quick_start: https://github.com/AtomicBot-ai/atomic-agent#quick-install
+first_task: Using the local model option, give it a folder with two short notes. Ask which note mentions a deadline and have it quote the supporting line.

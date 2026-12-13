@@ -8,6 +8,7 @@ import { buildComparisonHref, getIndexableCompareSlugSet } from '../../lib/compa
 import { getAverageGrowth7d } from '../../lib/momentum.js';
 import { INDEXABLE_ALTERNATIVE_SLUGS } from '../../lib/seo-sets.js';
 import DataStamp from '../../components/DataStamp.astro';
+import { comparisonGuides } from '../../lib/comparison-guides';
 import { profileNotes } from '../../lib/profile-editorial';
 import { computeHealthScore, loadLeaderboard } from '../../lib/compare';
 import { archiveNotice, firstTask, licenseLabel, modelAccess, publicStatus, quickStartUrl, sharedTraits, verifiedSetup } from '../../lib/agent-choice';
@@ -66,7 +67,7 @@ const langDot: Record<string, string> = {
   zig: 'bg-amber-500', javascript: 'bg-yellow-400', kotlin: 'bg-purple-500',
   multi: 'bg-ledger-faint',
 };
-const projectStars = github_data?.stars ?? stars ?? 0;
+
 
 // Other projects for comparison links
 const otherProjects = allProjects.filter(p => p.slug !== slug && !archiveNotice(p));
@@ -99,7 +100,7 @@ const softwareJsonLd = {
   "name": name,
   "description": description,
   "url": `https://shelldex.com/projects/${slug}/`,
-  ...(setup.devices ? {operatingSystem: setup.devices} : {}),
+  ...(setup.devices ? (platform?.includes('embedded') ? {processorRequirements: setup.devices} : {operatingSystem: setup.devices}) : {}),
   ...(language !== 'multi' ? { "programmingLanguage": languageLabel[language] ?? language } : {}),
   ...(github ? { "codeRepository": `https://github.com/${github}` } : {}),
   ...(ecosystem_role === "fork" ? {
@@ -127,22 +128,29 @@ const alternativesLinkLabel = INDEXABLE_ALTERNATIVE_SLUGS.has(slug)
   ? `See all ${name} alternatives`
   : 'See ranked OpenClaw alternatives';
 
-function buildProjectTitle(): string {
-  if (archive) return name + " (historical listing) | Shelldex";
-  if (slug === 'openclaw') {
-    return `${name} — ${tagline} | Shelldex`;
-  }
-  if (slug === 'hermes') {
-    return `Hermes Agent: OpenClaw Alternative, Stats & Comparison | Shelldex`;
-  }
-  return `${name}: ${tagline} — OpenClaw Alternative (${formatStars(projectStars)} Stars) | Shelldex`;
-}
-
+const topics: Record<string, string> = {
+  langbot: 'Group chat, knowledge bases and Docker setup',
+  astrbot: 'Keepalive, sandbox timeouts and Docker setup',
+  aionui: 'Desktop setup and a first file task',
+  moltis: 'Voice, memory and chat setup in Rust',
+  mimiclaw: 'ESP32-S3 requirements and Telegram setup',
+  zclaw: 'ESP32 boards, Telegram and Ollama setup',
+  hermes: 'Setup, memory and reusable skills',
+  nanobot: 'Python setup, browser workspace and chat',
+  nanoclaw: 'Docker setup and agent workspaces',
+  openclaw: 'Self-hosted chat setup and alternatives',
+};
+const topic = topics[slug] ?? (tagline.length <= 50 ? tagline : 'Setup, model options and alternatives');
+const pageTitle = archive ? name + ' (historical listing) | Shelldex' : name + ' — ' + topic + ' | Shelldex';
+const setupNote = notes?.setupNote;
+const guides = Object.keys(comparisonGuides)
+  .filter(pair => indexableCompareSlugs.has(pair) && pair.split('-vs-').includes(slug))
+  .map(pair => ({pair, other: otherProjects.find(p => pair.split('-vs-').includes(p.slug))}));
 ---
 
 <Layout
-  title={buildProjectTitle()}
-  description={archive || description}
+  title={pageTitle}
+  description={archive || setupNote?.answer || description}
   markdownUrl={`https://shelldex.com/md/projects/${slug}.md`}
   jsonUrl={`https://shelldex.com/api/projects/${slug}.json`}
 >
@@ -195,20 +203,22 @@ function buildProjectTitle(): string {
           <span class="inline-flex items-center px-3 py-1 rounded-full bg-ledger-surface border border-ledger-border text-sm text-ledger-muted">{cat}</span>
         ))}
       </div>
-      {slug === 'hermes' && compareToOpenClawHref && (
-        <div class="mt-6 rounded-xl border border-ledger-red/20 bg-ledger-red/5 px-5 py-4">
-          <p class="text-xs font-mono uppercase tracking-[0.18em] text-ledger-faint mb-2">Compare with the original</p>
-          <a
-            href={compareToOpenClawHref}
-            class="inline-flex items-center gap-2 text-ledger-red hover:text-ledger-coral transition-colors font-medium"
-          >
-            Compare Hermes Agent vs OpenClaw
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
-          </a>
-        </div>
-      )}
+      {!archive && <nav aria-label="Try or compare" class="flex flex-wrap items-center gap-4 mt-5">
+        {startUrl && <a class="sd-primary" href="#try-agent">Try {name} ↓</a>}
+        {guides.map(({pair, other}) => other && <a class="underline" href={'/compare/'+pair+'/'}>Compare with {other.name}</a>)}
+        {!guides.length && <a class="underline" href={'/compare/?a='+slug+'#quick-compare'}>Compare with another agent</a>}
+      </nav>}
       <DataStamp date={github_data?.last_checked || generated}>{archive}</DataStamp>
     </header>
+
+    {setupNote && <section id="keepalive" class="mb-8 max-w-3xl space-y-3">
+      <h2 class="font-display text-2xl font-bold">{setupNote.question}</h2>
+      <p class="text-lg">{setupNote.answer}</p>
+      <p>{setupNote.example}</p>
+      <p>{setupNote.troubleshooting}</p>
+      <div class="flex flex-wrap gap-4 text-sm">{setupNote.sources.map(source =>
+        <a class="underline" href={source.url}>{source.text} ↗</a>)}</div>
+    </section>}
 
     <!-- Description -->
     <section class="mb-8">
@@ -299,7 +309,7 @@ function buildProjectTitle(): string {
       </>
     )}
 
-    {!archive && startUrl && <section class="mb-8 rounded-xl bg-ledger-surface border border-ledger-border px-6 py-5">
+    {!archive && startUrl && <section id="try-agent" class="scroll-mt-24 mb-8 rounded-xl bg-ledger-surface border border-ledger-border px-6 py-5">
       <h2 class="font-display text-xl font-bold mb-3">Try {name}</h2>
       {setup.devices && <p><strong>Devices:</strong> {setup.devices}.</p>}
       {setup.setup && <p><strong>One setup option:</strong> {setup.setup}.</p>}
@@ -412,12 +422,12 @@ function buildProjectTitle(): string {
       </section>
     )}
 
-    {compareToOpenClawHref && slug !== 'hermes' && (
+    {!archive && compareToOpenClawHref && (
       <section class="mb-8">
 
           <a
             href={compareToOpenClawHref}
-            class={`inline-flex items-center gap-2 mt-4 transition-colors ${slug === 'hermes' ? 'text-ledger-red font-medium' : 'text-sm text-ledger-faint hover:text-ledger-red'}`}
+            class="inline-flex items-center gap-2 mt-4 transition-colors text-sm text-ledger-faint hover:text-ledger-red"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
             Compare {name} with OpenClaw

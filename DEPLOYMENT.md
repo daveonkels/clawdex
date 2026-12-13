@@ -1,5 +1,106 @@
 # Cloudflare deployment
 
+## December 12, 2026 — discovery and comparison refresh
+
+Published `c1fa77ef-ba00-48e2-9290-eeb8e4d27661` to shelldex.com.
+The previous production version was `131de192-7db9-4fd5-bc07-8cc3a3211ceb`.
+The collection at 2026-12-13 02:58 UTC was December 12 in Chicago.
+Agent Vault refreshed 50 available repositories. ApexClaw remains historical.
+
+### Growth baseline
+
+Search Console Web search for the domain, read December 12. The 28-day
+report spans the November deployment. Use the shorter comparison to isolate
+the dates after that release. Neither comparison establishes causality.
+
+| Metric | Nov 14–Dec 11 | Oct 17–Nov 13 | Nov 28–Dec 11 | Nov 14–27 |
+| --- | ---: | ---: | ---: | ---: |
+| Clicks | 90 | 110 | 40 | 50 |
+| Impressions | 8,226 | 11,991 | 4,385 | 3,841 |
+| CTR as displayed | 1.1% | 0.9% | 0.9% | 1.3% |
+| Average position | 9.8 | 8.9 | 10.4 | 9.0 |
+
+Hermes vs Nanobot fell from 28 clicks to 7 over the 28-day windows.
+Hermes vs NanoClaw rose from 15 to 18. AstrBot recorded 2,459 impressions
+with zero clicks. Across the domain, “astrbot keepalive” recorded 1,256
+impressions and zero clicks. MimiClaw gained six clicks from a base of zero.
+Keep page and query counts separate. The December 6 coverage report showed
+128 indexed URLs across the property. Exclusions include redirects, alternate
+URLs and intentional noindex responses. The previous 143-URL sitemap was
+read successfully December 7. Check recrawl of the new sitemap separately.
+
+Use December 13–26 versus November 28–December 11 once the full data
+is available. A useful initial target is at least 50 Google clicks, the first
+organic click for the refreshed AstrBot profile and more than three clicks for
+Hermes vs Nanobot. Check impressions and CTR per page and query. Recheck
+the full 28 days through January 9. Cloudflare Analytics was signed out,
+so there is no verified visitor-to-setup conversion baseline. A setup link
+click measures intent only. No new third-party tracker was added.
+
+### Release and verification
+
+- Added task-based guides for AstrBot vs LangBot and MimiClaw vs ZClaw,
+  expanded Hermes vs Nanobot and added a sourced AstrBot keepalive answer.
+  Updated mobile and desktop routes from search to comparison and setup.
+- Weekly analysis uses 14 complete UTC days for both columns. LangBot had
+  4,620 additions December 6–12 versus 133 the prior week. GitHub counts
+  stars still present at collection. Net growth still requires real snapshots.
+  The original November study retains its frozen observation window.
+- Preserved all 80 existing comparison pages. The new canonical URLs are
+  `/compare/mimiclaw-vs-zclaw/` and `/compare/hermes-vs-openhuman/`.
+  The sitemap check protects the 82 published URLs in
+  `scripts/published-comparisons.txt`. Review URL changes during curation.
+- The comparison hub HTML fell from 134,408 to 86,305 bytes before
+  compression and from 15,994 to 13,621 bytes with local gzip. These
+  are build sizes. Field Core Web Vitals were unavailable.
+- Passed 15 regression tests, 51 catalog checks, editorial checks and
+  819 internal link, asset and fragment checks across 148 HTML pages.
+  Desktop and 375px preview covered multi-term search, selecting agents,
+  shared comparisons, the setup jump and weekly analysis.
+- All 145 live sitemap URLs returned matching titles, descriptions, H1s
+  and canonical tags. Both JSON indexes, WebMCP script, AstrBot Markdown
+  and all five guide mirrors matched the build byte for byte. Production
+  smoke checks passed 74 of 74.
+
+## November 27, 2026 — performance check-in and content refresh
+
+- Production version: `131de192-7db9-4fd5-bc07-8cc3a3211ceb`.
+- Prior version for rollback: `9071b10b-a843-43c0-b5dd-68119a687814`.
+- Refreshed all 51 catalog records through Agent Vault: 50 available repositories;
+  ApexClaw retains explicitly historical metrics. Collection timestamp is
+  November 28 UTC (November 27 in America/Chicago). No dependency changes.
+- Added sourced, dated practical guides for Hermes–NanoClaw, Hermes–Nanobot,
+  and Nanobot–ZeroClaw, unique search descriptions, and prominent comparison-hub links.
+- Removed build-time sitemap lastmod values: rebuilding alone does not establish
+  a significant page update. Guidance: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+- Validation: 14 regression tests, 51 project validations, 143 sitemap URLs,
+  80 self-canonical comparison pages, editorial consistency, and zero unresolved
+  internal links across 146 HTML pages. Production: 73 smoke checks passed;
+  live project and leaderboard JSON exactly matched the build; all three new
+  guides and the sitemap change verified. Comparison layout checked in browser.
+
+Search Console baseline, read from the connected browser November 27:
+
+| Metric | Oct 29–Nov 25 | Oct 1–28 |
+| --- | ---: | ---: |
+| Clicks | 98 | 132 |
+| Impressions | 9,193 | 11,177 |
+| CTR (displayed) | 1.1% | 1.2% |
+| Average position | 9.0 | 8.7 |
+
+Clicks declined 25.8%, impressions 17.8%. Hermes–NanoClaw went from 32 to 14
+clicks (480 to 294 impressions); Hermes–Nanobot from 38 to 8 (493 to 215).
+Those losses exceed the net site decline; other pages partly offset them.
+Nanobot–ZeroClaw rose from 7 to 8 clicks. These observations establish priorities,
+not a causal diagnosis or a prediction of ranking gains.
+
+Cloudflare's last-30-day view showed 162.99K requests, 30.24K reported visits,
+59.20% cache hit rate, and 0.04% 5xx responses. These are not human-only audience
+counts. Filtering to 404 showed 56.2K requests; the sampled top paths were
+scanner probes such as `/xmlrpc.php`, `/.env`, and `/.git/HEAD`. That sample does
+not establish that every 404 is a scanner. Last 24 hours showed zero 5xx responses.
+Recheck these three comparison pages and sitewide clicks after a full 28-day window.
+
 ShellDex is built by Astro and deployed as static assets on Cloudflare Workers.
 
 - Production URL: `https://shelldex.com`
@@ -19,10 +120,10 @@ pnpm run check:sitemap
 pnpm run deploy
 ```
 
-The vault refresh collects repository metadata and latest releases on Luna via
-Agent Vault, then transfers only the public snapshot back to this checkout.
-Credentials never enter the repository. It requires SSH access to `luna` and the
-Agent Vault wrapper at `~/.agents/skills/agent-vault-cli/scripts/luna_vault_run.py`.
+The vault refresh runs on this Mac. It collects public repository metadata and
+latest releases through the VM 108 broker using the existing private route through
+Neptune. Credentials never enter the repository. Use the installed wrapper at
+`~/.agents/skills/agent-vault-cli/scripts/vault_run.py`.
 The service uses `GITHUB_PUBLIC_READ_TOKEN` with bearer authentication for
 `api.github.com/repos/*`. No GitHub write permissions are needed.
 

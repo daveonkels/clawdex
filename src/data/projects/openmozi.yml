@@ -20,7 +20,7 @@ ecosystem_role: alternative
 added: "2026-03-07"
 github_data:
   repository_id: 1143434749
-  stars: 189
+  stars: 188
   forks: 24
   open_issues: 13
   license: Apache-2.0
@@ -37,12 +37,12 @@ github_data:
     - openclaw
     - qq
     - qqbot
-  last_commit: "2026-10-31T08:32:19Z"
+  last_commit: "2026-11-17T08:29:19Z"
   latest_release: 1.11.1
   latest_release_date: "2026-03-16T10:47:15Z"
   star_growth_7d: null
-  last_enriched: "2026-11-07T14:55:12.883Z"
-  last_checked: "2026-11-07T14:55:12.883Z"
+  last_enriched: "2026-12-13T02:58:02.054Z"
+  last_checked: "2026-12-13T02:58:02.054Z"
   availability: available
-quick_start: "https://github.com/oujingzhou/openmozi#%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B"
-first_task: "In a private test conversation, paste a short event notice in Chinese. Ask it to extract the time and location and draft a bilingual invitation for you to review."
+quick_start: https://github.com/oujingzhou/openmozi#%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B
+first_task: In a private test conversation, paste a short event notice in Chinese. Ask it to extract the time and location and draft a bilingual invitation for you to review.

@@ -12,12 +12,12 @@ const { generated } = loadLeaderboard();
 const available = projects.filter(p => p.github_data?.availability !== 'unavailable' && p.status !== 'archived');
 const unavailable = projects.filter(p => p.github_data?.availability === 'unavailable' || p.status === 'archived');
 const directory = [...available, ...unavailable];
-const otherAgentCount = directory.filter(p => p.slug !== 'openclaw' && p.slug !== 'hermes').length;
+const otherAgentCount = available.filter(p => p.slug !== 'openclaw' && p.slug !== 'hermes').length;
 const languages = getUniqueLanguages(projects);
 const totalStars = available.reduce((sum, p) => sum + (p.stars ?? 0), 0);
 const projectMap = new Map(available.map(p => [p.slug, p]));
 const comparisons = getIndexableComparePairs(projects);
-const featuredPairs = ['hermes-vs-openclaw','astrbot-vs-openclaw','nullclaw-vs-zeroclaw']
+const featuredPairs = ['hermes-vs-nanoclaw','hermes-vs-nanobot','mimiclaw-vs-zclaw','astrbot-vs-langbot']
   .map(id => comparisons.find(pair => pair.canonical === id))
   .filter(pair => pair && projectMap.has(pair.slugA) && projectMap.has(pair.slugB));
 const situations = [
@@ -44,7 +44,7 @@ const chooserTiles = [
   ...tile,
   count: directory.filter(project => usesBySlug.get(project.slug)?.includes(tile.key)).length,
 }));
-const title = 'Find a personal AI agent: OpenClaw, Hermes and alternatives | Shelldex';
+const title = 'Compare personal AI agents and OpenClaw alternatives | Shelldex';
 const description = 'Find a runnable personal AI agent for your computer, phone or chat app. Compare how agents run, see their activity and try a first task.';
 const topAgents = available.slice(0, 10);
 const json = [
@@ -74,9 +74,10 @@ const json = [
   <section class="wrap hero" aria-labelledby="home-title">
     <div class="hero-top">
       <div class="hero-copy">
-        <p class="eyebrow">Every shell in the sea</p>
+        <p class="eyebrow">Personal AI agent directory</p>
         <h1 id="home-title">Compare OpenClaw, Hermes, and {otherAgentCount} other AI agents<span class="text-ledger-red">.</span></h1>
-        <p class="intro">A comprehensive directory of personal, self-hosted AI agents for nearly every use case.</p>
+        <p class="intro">Start with the device or chat app you use. Compare model options, check setup requirements and try a first task.</p>
+        <div class="flex flex-wrap items-center gap-4 mb-3"><a class="sd-primary" href="/compare/#quick-compare">Compare two agents →</a><a href="#directory" class="underline">Search the directory</a></div>
         <div class="hero-metrics">
           <span>{formatStars(totalStars)} GitHub stars across {available.length} available agents</span>
           <span>{getUniqueLanguages(available).length} languages</span>
@@ -99,6 +100,11 @@ const json = [
         <a class="browse-all" href="/#directory"><small>Not sure yet?</small><strong>Browse all {directory.length} <span aria-hidden="true">→</span></strong></a>
       </div>
     </nav>
+  </section>
+
+  <section class="wrap mb-6">
+    <div class="section-head"><h2>Practical comparisons</h2><a href="/compare/">Choose a pair →</a></div>
+    <div class="pairs">{featuredPairs.map(pair => pair && <a href={`/compare/${pair.canonical}/`}>{projectMap.get(pair.slugA)?.name} vs {projectMap.get(pair.slugB)?.name} →</a>)}</div>
   </section>
 
   <section id="directory" class="wrap directory" aria-labelledby="directory-title">
@@ -144,7 +150,7 @@ const json = [
           data-language={p.language} data-name={p.name} data-stars={p.stars ?? 0} data-added={p.added}
           data-unavailable={String(historical)} data-uses={usesBySlug.get(p.slug)?.join(' ')}
           data-setup={setup?.setup ?? ''} data-cli={p.platform?.includes('cli') ? 'yes' : 'no'} data-local={setup?.localModel ? 'yes' : 'no'}
-          data-search={[p.name, p.slug, p.description, p.tagline, languageLabel[p.language], setup?.setup, setup?.localModel, p.mcp_support ? 'MCP Model Context Protocol' : '', ...(p.platform ?? []), ...(p.category ?? [])].join(' ').toLowerCase()}>
+          data-search={[p.name, p.slug, ...(p.slug_aliases ?? []), p.description, p.tagline, setup?.devices, languageLabel[p.language], setup?.setup, setup?.localModel, p.mcp_support ? 'MCP Model Context Protocol' : '', ...(p.platform ?? []), ...(p.category ?? [])].join(' ').toLowerCase()}>
           <span class="agent-name"><span aria-hidden="true">{p.emoji}</span><strong>{p.name}</strong></span>
           <span class="agent-note">{historical ? (p.github_data?.availability === 'unavailable' ? 'Unavailable · last checked ' : 'Archived · last checked ') + (p.github_data?.last_checked ?? p.github_data?.last_enriched)?.slice(0,10) : <><span class="sr-only">Project summary: </span>{tagline}</>}</span>
           <span class="language">{languageLabel[p.language] ?? p.language}{p.mcp_support && <abbr title="Model Context Protocol connects agents to other software">MCP</abbr>}</span>
@@ -157,10 +163,8 @@ const json = [
   </section>
 
   <section class="wrap explore">
-    <div class="section-head"><h2>Compare two agents</h2><a href="/compare/">Choose a pair →</a></div>
-    <div class="pairs">{featuredPairs.map(pair => pair && <a href={`/compare/${pair.canonical}/`}>{projectMap.get(pair.slugA)?.name} vs {projectMap.get(pair.slugB)?.name} →</a>)}</div>
     <div class="links">
-      <a href="/analysis/#after-the-spike"><strong>After the spike</strong><span>Which agents drew steady interest, and which saw a sudden rush?</span></a>
+      <a href="/analysis/#weekly"><strong>This week on GitHub</strong><span>See which agents gained the most stars and compare the previous week.</span></a>
       <a href="/leaderboard/"><strong>Leaderboard</strong><span>Compare stars, recent activity and issue load.</span></a>
       <a href="/best-alternatives/"><strong>Alternatives to OpenClaw</strong><span>Pick a shortlist for the task you have in mind.</span></a>
     </div>
@@ -250,6 +254,7 @@ const json = [
   // Encode reader choices so a filtered shortlist can be bookmarked or shared.
   function render(writeUrl = true) {
     const query = search.value.trim().toLowerCase();
+    const terms = query.split(/[-_\s]+/).filter(Boolean);
     for (const button of uses) button.setAttribute('aria-pressed', String(button.dataset.use === use));
     for (const button of langs) button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
     const filtered = query || lang !== 'all' || use !== 'all' || setup.value !== 'all' || model.value !== 'all';
@@ -257,7 +262,7 @@ const json = [
     for (const row of rows) {
       const data = row.dataset;
       const matchSetup = setup.value === 'all' || data.setup === setup.value || (setup.value === 'Command line' && data.cli === 'yes');
-      row.hidden = !((data.search ?? '').includes(query) && (lang === 'all' || lang === data.language) &&
+      row.hidden = !(terms.every(term => data.search?.includes(term)) && (lang === 'all' || lang === data.language) &&
         (use === 'all' || (data.uses ?? '').split(' ').includes(use)) && matchSetup && (model.value === 'all' || data.local === 'yes'));
       if (!row.hidden) visible++;
     }

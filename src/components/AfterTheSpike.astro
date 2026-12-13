@@ -8,7 +8,7 @@ const examples = ['hermes','nullclaw'].map(slug => rows.find(row => row.slug ===
 ---
 <section id="after-the-spike" aria-labelledby="edition-title" class="mb-12">
   <p class="font-mono text-xs uppercase tracking-widest text-ledger-red">OpenClaw ecosystem analysis · October 8 – November 6, 2026</p>
-  <h1 id="edition-title" class="mt-3 mb-4">After the spike</h1>
+  <h2 id="edition-title" class="mt-3 mb-4">After the spike</h2>
   <p class="text-lg text-ledger-muted max-w-2xl">Of the stars {examples[0].name} added in the study period, {examples[0].share.toFixed(1)}% came on its three busiest days. For {examples[1].name} the same three-day measure was {examples[1].share.toFixed(1)}%. Looking at the rest of the month shows how long that attention lasted.</p>
   <div class="examples">{examples.map(row => <div>
     <span>{row.name}</span><b>{row.share.toFixed(1)}%</b>
@@ -16,7 +16,7 @@ const examples = ['hermes','nullclaw'].map(slug => rows.find(row => row.slug ===
     <small>{row.top.toLocaleString('en-US')} of {row.total.toLocaleString('en-US')} additions on its three busiest days</small>
   </div>)}</div>
   <div class="ranking">
-    <h2>Where did the attention go?</h2>
+    <h3>Where did the attention go?</h3>
     <p class="text-sm text-ledger-muted mt-1"><span class="daily-note">Each square is one day, shaded relative to this agent’s busiest day.</span><span class="weekly-note">Each block shows the average stars per day for one week, shaded relative to this agent’s busiest week. The last block covers two days.</span> Compare totals to see the difference in audience size.</p>
     <div class="scale" aria-hidden="true">Zero <i></i><i></i><i></i><i></i><i></i> Busiest period for that row</div>
     <fieldset><legend class="sr-only">Rank projects by</legend>

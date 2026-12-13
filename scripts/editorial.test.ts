@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { weeklyAdditions } from '../src/lib/leaderboard-display';
 import { editionRows } from '../src/lib/spike-edition';
 import { loadProjects } from '../src/lib/projects';
 import { buildLeaderboard } from '../src/lib/metrics.js';
@@ -101,4 +102,19 @@ test('the frozen edition requires every calendar day, retains zeroes and sums th
   const lines = csv.split('\n');
   assert.throws(() => editionRows(projects, lines.slice(0,-1).join('\n')), /Incomplete/);
   assert.throws(() => editionRows(projects, csv + '\n' + lines.at(-1)), /Invalid/);
+});
+
+test('weekly totals compare complete UTC weeks and exclude archived and incomplete rows', () => {
+  const langbot = projects.find(p => p.slug === 'langbot')!;
+  const asOf = '2026-12-13T02:58:00Z';
+  const days = JSON.parse(readFileSync('src/data/star-activity.json', 'utf8'))[langbot.github_data!.repository_id!];
+  const sum = (dates: string[]) => dates.reduce((count, date) => count + days[date], 0);
+  const dates = Object.keys(days).filter(date => date >= '2026-11-29' && date <= '2026-12-12').sort();
+  assert.equal(dates.length, 14);
+  assert.deepEqual(weeklyAdditions([langbot], asOf), [{
+    slug: 'langbot', name: 'LangBot', start: '2026-12-06', end: '2026-12-12',
+    current: sum(dates.slice(7)), previous: sum(dates.slice(0,7)),
+  }]);
+  assert.deepEqual(weeklyAdditions([{...langbot, status: 'archived'}], asOf), []);
+  assert.deepEqual(weeklyAdditions([langbot], '2022-12-10'), []);
 });

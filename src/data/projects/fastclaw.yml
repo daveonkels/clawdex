@@ -1,7 +1,7 @@
 name: FastClaw
 slug: fastclaw
-tagline: "A Go assistant for chat and scheduled work"
-description: "FastClaw is a Go agent runtime that can connect to chat channels and run scheduled tasks."
+tagline: A Go assistant for chat and scheduled work
+description: FastClaw is a Go agent runtime that can connect to chat channels and run scheduled tasks.
 language: go
 category:
   - performance
@@ -9,7 +9,7 @@ category:
 github: fastclaw-ai/fastclaw
 status: active
 tier: 3
-highlight: "The project documents support for MCP servers and plugins."
+highlight: The project documents support for MCP servers and plugins.
 emoji: ⚡
 platform:
   - server
@@ -19,9 +19,9 @@ ecosystem_role: alternative
 added: 2026-03-28T00:00:00.000Z
 github_data:
   repository_id: 1176677271
-  stars: 1402
-  forks: 233
-  open_issues: 55
+  stars: 1420
+  forks: 238
+  open_issues: 62
   license: NOASSERTION
   topics:
     - agent-factory
@@ -29,12 +29,12 @@ github_data:
     - fastclaw
     - multi-agent
     - openclaw-alternative
-  last_commit: "2026-11-06T08:33:24Z"
-  latest_release: v1.5.1
-  latest_release_date: "2026-11-06T06:48:04Z"
+  last_commit: "2026-12-12T05:19:03Z"
+  latest_release: v1.7.7
+  latest_release_date: "2026-12-12T05:25:47Z"
   star_growth_7d: null
-  last_enriched: "2026-11-07T14:55:12.883Z"
-  last_checked: "2026-11-07T14:55:12.883Z"
+  last_enriched: "2026-12-13T02:58:02.054Z"
+  last_checked: "2026-12-13T02:58:02.054Z"
   availability: available
-quick_start: "https://github.com/fastclaw-ai/fastclaw#quick-start"
-first_task: "In a private test channel, ask for a one-time reminder five minutes from now. Check the time and the chat in which the reminder arrives."
+quick_start: https://github.com/fastclaw-ai/fastclaw#quick-start
+first_task: In a private test channel, ask for a one-time reminder five minutes from now. Check the time and the chat in which the reminder arrives.

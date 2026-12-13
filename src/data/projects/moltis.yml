@@ -1,7 +1,7 @@
 name: Moltis
 slug: moltis
-tagline: "An assistant with voice input and persistent memory"
-description: "Moltis supports voice conversations, persistent memory and connections to external tools."
+tagline: An assistant with voice input and persistent memory
+description: Moltis is a self-hosted Rust assistant with voice, persistent memory and MCP tools. Connect it to Telegram, WhatsApp, Discord or Teams.
 language: rust
 category:
   - security
@@ -9,19 +9,20 @@ category:
 github: moltis-org/moltis
 status: active
 tier: 1
-highlight: "You can use speech or supported messaging channels to give it a task."
+highlight: You can use speech or supported messaging channels to give it a task.
 emoji: 🔍
 platform:
   - server
+  - messaging
 requires_llm: true
 mcp_support: true
 ecosystem_role: reimplementation
 added: 2026-02-25T00:00:00.000Z
 github_data:
   repository_id: 1145420469
-  stars: 2944
-  forks: 363
-  open_issues: 121
+  stars: 3003
+  forks: 371
+  open_issues: 131
   license: MIT
   topics:
     - ai-agent
@@ -36,12 +37,12 @@ github_data:
     - single-binary
     - telegram-bot
     - voice-assistant
-  last_commit: "2026-10-23T19:29:30Z"
+  last_commit: "2026-12-12T22:51:00Z"
   latest_release: "20261023.01"
   latest_release_date: "2026-10-23T19:29:03Z"
   star_growth_7d: null
-  last_enriched: "2026-11-07T14:55:12.883Z"
-  last_checked: "2026-11-07T14:55:12.883Z"
+  last_enriched: "2026-12-13T02:58:02.054Z"
+  last_checked: "2026-12-13T02:58:02.054Z"
   availability: available
-quick_start: "https://github.com/moltis-org/moltis#getting-started"
-first_task: "Say or type a short shopping list including one duplicate. Ask for the combined quantities, then check the response against the original list."
+quick_start: https://github.com/moltis-org/moltis#readme
+first_task: Say or type a short shopping list including one duplicate. Ask for the combined quantities, then check the response against the original list.

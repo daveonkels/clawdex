@@ -1,4 +1,5 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
+import { comparisonGuides } from '../../../lib/comparison-guides';
 import { loadProjects } from '../../../lib/projects';
 import { comparisonRows, generateRecommendation, getIndexableComparePairs, loadLeaderboard } from '../../../lib/compare';
 
@@ -16,9 +17,12 @@ export const GET: APIRoute = ({ props, params }) => {
   const {entries,generated} = loadLeaderboard();
   const rows = comparisonRows(a,b,entries.find(e=>e.slug===a.slug) ?? null,entries.find(e=>e.slug===b.slug) ?? null);
   const safeCell = (value: string) => value.replace(/\|/g,'\\|').replace(/\n/g,' ');
+  const guide = comparisonGuides[params.pair!];
   const out = [
     `# ${a.name} vs ${b.name}`, '',
-    generateRecommendation(a,b), '',
+    ...(guide ? [guide.distinction, '', '## Try the same task in both', '', guide.trial, '',
+      'Based on project documentation reviewed ' + guide.reviewed + '. Shelldex has not benchmarked the agents.', '',
+      ...guide.sources.map(s => `- [${s.name}](${s.url})`), ''] : [generateRecommendation(a,b), '']),
     `Metrics checked ${generated.slice(0,10)}. [How we measure](https://shelldex.com/methodology/).`, '',
     `| Measure | ${a.name} | ${b.name} |`, '| --- | --- | --- |',
     ...rows.map(r => '| ' + [r.label, ...r.values].map(safeCell).join(' | ') + ' |'), '',

@@ -49,3 +49,18 @@ export function rankingSignals(entries: { slug: string; stars: number }[], proje
     return [entry.slug, {...entry, starRank, monthRank, gap: starRank - monthRank}];
   }));
 }
+
+// Use a common UTC cutoff and require both weeks to be fully observed.
+export function weeklyAdditions(projects: Project[], asOf: string) {
+  const total = (days: {stars: number}[]) => days.reduce((sum, day) => sum + day.stars, 0);
+  return projects.flatMap(project => {
+    if (project.status === 'archived') return [];
+    const days = reportedDays(project, asOf, 14);
+    if (days.length !== 14) return [];
+    return [{
+      slug: project.slug, name: project.name,
+      start: days[7].date, end: days[13].date,
+      previous: total(days.slice(0, 7)), current: total(days.slice(7)),
+    }];
+  }).sort((a,b) => b.current - a.current || a.slug.localeCompare(b.slug));
+}

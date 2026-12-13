@@ -190,10 +190,11 @@ fi
 assert_json_valid "$BASE/.well-known/oauth-protected-resource"
 assert_json_path "$BASE/.well-known/oauth-protected-resource" '.authorization_servers | length' '0'
 
-section 'WebMCP (in-page script)'
+section 'WebMCP (on demand)'
 assert_body_contains "$BASE/" 'navigator.modelContext'
-assert_body_contains "$BASE/" 'shelldex_search_projects'
-assert_body_contains "$BASE/" 'shelldex_compare_projects'
+assert_body_contains "$BASE/" '/webmcp.js'
+assert_body_contains "$BASE/webmcp.js" 'shelldex_search_projects'
+assert_body_contains "$BASE/webmcp.js" 'shelldex_compare_projects'
 
 section 'Structured data (JSON-LD on homepage)'
 LD_BLOCK=$(curl -s "$BASE/" | awk '/<script type="application\/ld\+json">/,/<\/script>/')

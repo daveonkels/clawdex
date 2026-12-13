@@ -1,7 +1,7 @@
 name: OwnPilot
 slug: ownpilot
-tagline: "A self-hosted personal assistant with connected tools"
-description: "OwnPilot runs a personal assistant with a choice of model providers, background tasks and connections to external tools."
+tagline: A self-hosted personal assistant with connected tools
+description: OwnPilot runs a personal assistant with a choice of model providers, background tasks and connections to external tools.
 language: typescript
 category:
   - privacy
@@ -20,9 +20,9 @@ ecosystem_role: alternative
 added: 2026-03-15T00:00:00.000Z
 github_data:
   repository_id: 1144155526
-  stars: 429
-  forks: 62
-  open_issues: 5
+  stars: 442
+  forks: 68
+  open_issues: 3
   license: MIT
   topics:
     - ai
@@ -37,8 +37,8 @@ github_data:
   latest_release: v0.8.3
   latest_release_date: "2026-06-23T10:09:24Z"
   star_growth_7d: null
-  last_enriched: "2026-11-07T14:55:12.883Z"
-  last_checked: "2026-11-07T14:55:12.883Z"
+  last_enriched: "2026-12-13T02:58:02.054Z"
+  last_checked: "2026-12-13T02:58:02.054Z"
   availability: available
-quick_start: "https://github.com/ownpilot/OwnPilot#quick-start"
-first_task: "In its local chat, paste two mock menus and a dietary preference. Ask it to pick a dish from each and quote the ingredients it used to decide."
+quick_start: https://github.com/ownpilot/OwnPilot#quick-start
+first_task: In its local chat, paste two mock menus and a dietary preference. Ask it to pick a dish from each and quote the ingredients it used to decide.

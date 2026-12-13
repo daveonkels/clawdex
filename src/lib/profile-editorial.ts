@@ -2,6 +2,13 @@ import type { Project } from './projects';
 
 interface ProfileNotes {
   tagline?: string;
+  setupNote?: {
+    question: string;
+    answer: string;
+    example: string;
+    troubleshooting: string;
+    sources: {text: string; url: string}[];
+  };
   about?: string;
   source?: {text: string; url: string};
   highlight: string;
@@ -14,8 +21,6 @@ interface ProfileNotes {
 // tradeoff notes are Shelldex's interpretation of those documented features.
 const notes: Record<string, ProfileNotes> = {
   hermes: {
-    tagline: "The agent that grows with you",
-    about: "Persistent personal AI agent by Nous Research with multi-level growing memory, self-authored skills, and multi-platform messaging. Learns your projects and builds reusable knowledge over time.",
     source: {"text": "How Hermes writes and uses skills", "url": "https://hermes-agent.nousresearch.com/docs/user-guide/features/skills"},
     highlight: "Self-improving skill system — agent writes reusable SKILL.md docs as it solves problems, building a personal knowledge base over time",
     take: 'Nous Research built Hermes around what happens after the first conversation. It can search old sessions for a decision, keep a preference in memory, or write down a procedure for the next run. Those are three different ways to save yourself a repeat explanation.',
@@ -23,17 +28,13 @@ const notes: Record<string, ProfileNotes> = {
     tradeoff: 'A saved mistake can reappear every week. Read the skill after a correction and check the next result. For delivery while you are away, the messaging gateway needs to stay running.',
   },
   openclaw: {
-    tagline: "The OG self-hosted AI super-agent",
-    about: "The original. Self-hosted AI super-agent platform. Formerly Clawdbot, then Moltbot. The project that started it all.",
     source: {"text": "Peter Steinberger on the origins of OpenClaw", "url": "https://openclaw.ai/blog/introducing-openclaw"},
-    highlight: "On a rocket ship full of stars. The one that started the molt.",
+    highlight: "One gateway connects the assistant to a browser control panel and multiple chat services.",
     take: 'Peter Steinberger’s early WhatsApp relay grew into a system that spans multiple chat services. Its gateway keeps sessions, tools and channel connections together. You can try the assistant in its browser control panel before pairing it with Telegram, WhatsApp or another supported service.',
     bestFor: 'Someone who wants to send the assistant a request from their phone while it works with tools on a home computer or server.',
     tradeoff: 'The main session can run tools directly on the host. Pick the folders it may use, pair only the senders you trust and configure the sandbox before opening a channel to other people.',
   },
   nanoclaw: {
-    tagline: "Security-first, radically minimal",
-    about: "One process and OS-level container isolation. NanoClaw gives each agent a workspace and a set of folders it can reach.",
     source: {"text": "Why the creator built NanoClaw", "url": "https://github.com/nanocoai/nanoclaw#why-i-built-nanoclaw"},
     highlight: 'Each agent group gets its own instructions, memory and Linux container.',
     take: 'NanoClaw grew out of a desire to understand exactly what a chat assistant could reach. You choose which folders a group’s container can see. You can give two channels separate agents or deliberately connect both channels to one agent when they need shared memory.',
@@ -53,13 +54,22 @@ const notes: Record<string, ProfileNotes> = {
     tradeoff: 'The routing policy is part of your privacy setup. Check how it handles a synthetic sensitive request before submitting real records.',
   },
   aionui: {
-    tagline: "24/7 cowork app for coding agents",
     highlight: 'AionUi ships a built-in agent that can create editable presentations, documents and spreadsheets.',
     take: 'The useful unit of work here is a folder. Put source material in a workspace, tell the built-in assistant what document you want from it, then open the resulting file in your usual office application.',
     bestFor: 'Turning a folder of project notes into a document or slides you can edit and share.',
     tradeoff: 'The assistant can change real files in the selected workspace. Use a copy for your first pass and compare the output against your sources.',
   },
   astrbot: {
+    setupNote: {
+      question: 'What does AstrBot keepalive do?',
+      answer: 'In a Shipyard Neo sandbox, keepalive resets the idle timer. The sandbox still expires at its maximum lifetime (TTL).',
+      example: 'Suppose the profile allows 30 minutes of inactivity and the sandbox has a two-hour lifetime. If you send keepalive after 1 hour and 50 minutes of use, you have at most 10 minutes left. Check both idle_timeout in the profile and the sandbox TTL.',
+      troubleshooting: 'If the entire bot goes offline, check the host first. For the standard Docker installation, run docker logs -f astrbot and send a test message. If the container is running but messages never arrive, check the chat adapter connection. Sandbox keepalive cannot restart the bot or reconnect a channel.',
+      sources: [
+        {text: 'AstrBot sandbox timeouts', url: 'https://docs.astrbot.app/en/use/astrbot-agent-sandbox.html'},
+        {text: 'Docker setup and logs', url: 'https://docs.astrbot.app/en/deploy/astrbot/docker.html'},
+      ],
+    },
     highlight: 'AstrBot brings an agent, plugins and a choice of model services into group messaging.',
     take: 'A group can keep its existing chat service and give the bot work there. The setup guide offers both a desktop application and Docker, so the first decision is who will run it for the group.',
     bestFor: 'A community that wants to ask an assistant questions in a chat room its members already visit.',

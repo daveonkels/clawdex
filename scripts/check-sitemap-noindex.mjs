@@ -49,6 +49,13 @@ const pageUrls = sitemapFiles.flatMap((filePath) => {
 });
 
 const failures = [];
+// An editorial review is needed before a refresh can retire published pages.
+const published = readFile('scripts/published-comparisons.txt').trim().split(/\s+/);
+for (const pair of published) {
+  if (!pageUrls.includes(SITE_ROOT + 'compare/' + pair + '/')) {
+    failures.push('Published comparison no longer in sitemap: ' + pair);
+  }
+}
 let compareCount = 0;
 
 for (const url of pageUrls) {

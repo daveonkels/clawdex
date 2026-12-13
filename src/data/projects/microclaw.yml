@@ -20,21 +20,21 @@ ecosystem_role: derivative
 added: 2026-02-25T00:00:00.000Z
 github_data:
   repository_id: 1152019564
-  stars: 754
-  forks: 141
-  open_issues: 2
+  stars: 760
+  forks: 144
+  open_issues: 0
   license: MIT
   topics:
     - bot
     - nanoclaw
     - openclaw
     - rust
-  last_commit: "2026-11-07T00:48:20Z"
-  latest_release: v0.26.0
-  latest_release_date: "2026-11-07T00:31:55Z"
+  last_commit: "2026-12-10T22:38:22Z"
+  latest_release: v1.8.7
+  latest_release_date: "2026-12-10T22:37:37Z"
   star_growth_7d: null
-  last_enriched: "2026-11-07T14:55:12.883Z"
-  last_checked: "2026-11-07T14:55:12.883Z"
+  last_enriched: "2026-12-13T02:58:02.054Z"
+  last_checked: "2026-12-13T02:58:02.054Z"
   availability: available
-quick_start: "https://github.com/microclaw/microclaw#quick-start"
-first_task: "In a private chat, paste two versions of an event notice. Ask the assistant to draft a correction using only the changed time and place."
+quick_start: https://github.com/microclaw/microclaw#quick-start
+first_task: In a private chat, paste two versions of an event notice. Ask the assistant to draft a correction using only the changed time and place.

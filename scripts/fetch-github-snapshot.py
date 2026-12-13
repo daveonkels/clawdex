@@ -1,4 +1,4 @@
-"""Collect public GitHub metrics through Agent Vault's proxy on Luna."""
+"""Collect public GitHub metrics through the VM 108 Agent Vault proxy."""
 import datetime
 import json
 import os

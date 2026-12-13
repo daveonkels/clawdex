@@ -21,9 +21,9 @@ mcp_support: true
 added: "2026-11-07"
 github_data:
   repository_id: 1161163182
-  stars: 42584
-  forks: 4214
-  open_issues: 324
+  stars: 43147
+  forks: 4251
+  open_issues: 328
   license: GPL-3.0
   topics:
     - agent-orchestration
@@ -38,12 +38,12 @@ github_data:
     - rust
     - second-brain
     - tauri
-  last_commit: "2026-11-06T18:53:10Z"
+  last_commit: "2026-12-12T13:37:06Z"
   latest_release: v0.64.15
   latest_release_date: "2026-10-09T05:08:30Z"
   star_growth_7d: null
-  last_enriched: "2026-11-07T14:55:12.883Z"
-  last_checked: "2026-11-07T14:55:12.883Z"
+  last_enriched: "2026-12-13T02:58:02.054Z"
+  last_checked: "2026-12-13T02:58:02.054Z"
   availability: available
-quick_start: "https://github.com/tinyhumansai/openhuman#install"
-first_task: "Give the desktop assistant one sample note containing two deadlines. Ask it to find both dates and point to their source before connecting any personal accounts."
+quick_start: https://github.com/tinyhumansai/openhuman#install
+first_task: Give the desktop assistant one sample note containing two deadlines. Ask it to find both dates and point to their source before connecting any personal accounts.

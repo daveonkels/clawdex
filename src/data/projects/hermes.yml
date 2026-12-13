@@ -2,8 +2,8 @@ name: Hermes Agent
 slug: hermes
 slug_aliases:
   - hermes-agent
-tagline: "An assistant that remembers preferences and writes reusable skills"
-description: "Hermes Agent can remember preferences across sessions, write reusable skills after completing a task, and deliver scheduled results to a connected chat."
+tagline: An assistant that remembers preferences and writes reusable skills
+description: Hermes Agent can remember preferences across sessions, write reusable skills after completing a task, and deliver scheduled results to a connected chat.
 language: python
 category:
   - memory
@@ -12,21 +12,23 @@ category:
 github: NousResearch/hermes-agent
 status: active
 tier: 3
-highlight: "A recurring task can send its result back to a configured messaging channel."
+highlight: A recurring task can send its result back to a configured messaging channel.
 emoji: 🧠
 platform:
   - server
   - messaging
+  - cli
+  - desktop
 requires_llm: true
 mcp_support: true
 ecosystem_role: alternative
 added: "2026-02-28"
 github_data:
   repository_id: 1024554267
-  stars: 261391
-  forks: 57914
-  open_issues: 53539
-  license: MIT
+  stars: 271165
+  forks: 62202
+  open_issues: 55574
+  license: NOASSERTION
   topics:
     - ai
     - ai-agent
@@ -41,12 +43,12 @@ github_data:
     - llm
     - nous-research
     - openai
-  last_commit: "2026-11-07T14:38:57Z"
-  latest_release: v0.23.0
-  latest_release_date: "2026-11-05T21:32:33Z"
+  last_commit: "2026-12-13T02:56:36Z"
+  latest_release: v1.0.3
+  latest_release_date: "2026-12-12T20:35:40Z"
   star_growth_7d: null
-  last_enriched: "2026-11-07T14:55:12.883Z"
-  last_checked: "2026-11-07T14:55:12.883Z"
+  last_enriched: "2026-12-13T02:58:02.054Z"
+  last_checked: "2026-12-13T02:58:02.054Z"
   availability: available
-quick_start: "https://github.com/NousResearch/hermes-agent#getting-started"
-first_task: "Ask it to remember a harmless preference, such as using Celsius in weather summaries. Start a fresh conversation and ask which unit it should use."
+quick_start: https://hermes-agent.nousresearch.com/docs/quickstart
+first_task: Ask it to remember a harmless preference, such as using Celsius in weather summaries. Start a fresh conversation and ask which unit it should use.

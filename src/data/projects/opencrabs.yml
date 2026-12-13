@@ -1,7 +1,7 @@
 name: OpenCrabs
 slug: opencrabs
 tagline: Autonomous, self-improving Rust agent
-description: "OpenCrabs packages an assistant with memory, voice features and messaging connections in a Rust binary."
+description: OpenCrabs packages an assistant with memory, voice features and messaging connections in a Rust binary.
 language: rust
 category:
   - security
@@ -20,9 +20,9 @@ ecosystem_role: reimplementation
 added: 2026-03-20T00:00:00.000Z
 github_data:
   repository_id: 1157543432
-  stars: 1026
-  forks: 107
-  open_issues: 42
+  stars: 1044
+  forks: 112
+  open_issues: 31
   license: MIT
   topics:
     - agent-orchestration
@@ -38,12 +38,12 @@ github_data:
     - rsi
     - self-healing
     - self-learning
-  last_commit: "2026-11-07T08:08:31Z"
-  latest_release: v0.5.15
-  latest_release_date: "2026-10-27T03:40:25Z"
+  last_commit: "2026-12-13T01:15:27Z"
+  latest_release: v0.6.2
+  latest_release_date: "2026-12-06T21:31:23Z"
   star_growth_7d: null
-  last_enriched: "2026-11-07T14:55:12.883Z"
-  last_checked: "2026-11-07T14:55:12.883Z"
+  last_enriched: "2026-12-13T02:58:02.054Z"
+  last_checked: "2026-12-13T02:58:02.054Z"
   availability: available
-quick_start: "https://docs.opencrabs.com/getting-started/installation.html"
-first_task: "In the terminal conversation, paste sample shift notes. Ask for a handoff checklist with the unfinished items first. Verify each item against the notes before passing it on."
+quick_start: https://docs.opencrabs.com/getting-started/installation.html
+first_task: In the terminal conversation, paste sample shift notes. Ask for a handoff checklist with the unfinished items first. Verify each item against the notes before passing it on.

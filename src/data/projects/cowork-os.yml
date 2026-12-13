@@ -1,6 +1,6 @@
 name: CoWork-OS
 slug: cowork-os
-tagline: "A desktop assistant with a choice of local or hosted models"
+tagline: A desktop assistant with a choice of local or hosted models
 description: Multi-channel (WhatsApp, Telegram, Discord, Slack, iMessage), multi-provider (Claude, GPT, Gemini, Ollama) personal AI agent OS. Fully self-hosted with a security-first architecture. TypeScript, MIT licensed.
 language: typescript
 category:
@@ -20,9 +20,9 @@ ecosystem_role: alternative
 added: "2026-03-15"
 github_data:
   repository_id: 1141469144
-  stars: 538
-  forks: 100
-  open_issues: 17
+  stars: 574
+  forks: 115
+  open_issues: 10
   license: MIT
   topics:
     - ai-assistants
@@ -45,12 +45,12 @@ github_data:
     - slack-bot
     - telegram
     - whatsapp-bot
-  last_commit: "2026-11-07T13:25:30Z"
-  latest_release: v0.5.62
-  latest_release_date: "2026-10-31T09:45:57Z"
+  last_commit: "2026-12-12T18:50:29Z"
+  latest_release: v0.5.64
+  latest_release_date: "2026-12-05T16:06:18Z"
   star_growth_7d: null
-  last_enriched: "2026-11-07T14:55:12.883Z"
-  last_checked: "2026-11-07T14:55:12.883Z"
+  last_enriched: "2026-12-13T02:58:02.054Z"
+  last_checked: "2026-12-13T02:58:02.054Z"
   availability: available
-quick_start: "https://github.com/CoWork-OS/CoWork-OS#getting-started"
-first_task: "Choose a test workspace containing a draft agenda and some meeting notes. Ask for agenda items still missing a decision, with the source file beside each one."
+quick_start: https://github.com/CoWork-OS/CoWork-OS#getting-started
+first_task: Choose a test workspace containing a draft agenda and some meeting notes. Ask for agenda items still missing a decision, with the source file beside each one.

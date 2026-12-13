@@ -1,7 +1,7 @@
 name: LettaBot
 slug: lettabot
-tagline: "An assistant with shared memory across messaging channels"
-description: "LettaBot uses persistent memory across supported chat channels and can run scheduled tasks."
+tagline: An assistant with shared memory across messaging channels
+description: LettaBot uses persistent memory across supported chat channels and can run scheduled tasks.
 language: typescript
 category:
   - memory
@@ -18,8 +18,8 @@ ecosystem_role: alternative
 added: 2026-03-20T00:00:00.000Z
 github_data:
   repository_id: 1144741416
-  stars: 325
-  forks: 81
+  stars: 328
+  forks: 83
   open_issues: 84
   license: Apache-2.0
   topics: []
@@ -27,8 +27,8 @@ github_data:
   latest_release: v0.2.0-alpha.12
   latest_release_date: "2026-03-10T22:43:22Z"
   star_growth_7d: null
-  last_enriched: "2026-11-07T14:55:12.883Z"
-  last_checked: "2026-11-07T14:55:12.883Z"
+  last_enriched: "2026-12-13T02:58:02.054Z"
+  last_checked: "2026-12-13T02:58:02.054Z"
   availability: available
-quick_start: "https://github.com/letta-ai/lettabot#quick-start"
-first_task: "In your own test chat, tell it the name of a fictional pet and ask it to remember it. Return in a later conversation and ask which name it recorded."
+quick_start: https://github.com/letta-ai/lettabot#quick-start
+first_task: In your own test chat, tell it the name of a fictional pet and ask it to remember it. Return in a later conversation and ask which name it recorded.

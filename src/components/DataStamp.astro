@@ -5,7 +5,7 @@ const valid = Number.isFinite(Date.parse(date));
 const day = valid ? new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'}).format(new Date(date)) : '';
 ---
 <div class="data-stamp">
-  <p>{valid ? <>Metrics checked <time datetime={date}>{day}</time></> : 'Metrics date unavailable'} · <a href="/methodology/">How we measure</a></p>
+  <p>{valid ? <>Metrics checked <time datetime={date}>{day} UTC</time></> : 'Metrics date unavailable'} · <a href="/methodology/">How we measure</a></p>
   {Astro.slots.has('default') && <div class="stamp-note"><slot /></div>}
 </div>
 <style>

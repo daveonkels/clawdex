@@ -6,12 +6,14 @@ import { loadProjects } from '../lib/projects';
 import { loadLeaderboard } from '../lib/compare';
 import { buildEditorial } from '../lib/editorial';
 import { languageLabel } from '../lib/constants';
+import { weeklyAdditions } from '../lib/leaderboard-display';
 import { editionRows } from '../lib/spike-edition';
 
 const projects = await loadProjects();
 const { entries, generated } = loadLeaderboard();
 const editorial = buildEditorial(projects, entries, generated);
 const rows = editionRows(projects);
+const weekly = weeklyAdditions(projects, generated);
 const weekLeaders = [...rows].sort((a, b) => b.lastWeek - a.lastWeek || a.slug.localeCompare(b.slug));
 const weeklyExamples = [...new Set([...weekLeaders.slice(0, 3), ...['atomic-agent','nullclaw','bashobot'].map(slug => rows.find(r => r.slug === slug)! )])];
 const weeklyMax = weekLeaders[0].lastWeek;
@@ -20,7 +22,7 @@ for (const project of projects) languages.set(project.language, (languages.get(p
 const languageCounts = [...languages].sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 const fmt = (value: number) => value.toLocaleString('en-US');
 const sections = [
-  ['after-the-spike','After the spike'], ['executive-summary','Executive summary'], ['growth','The final week'],
+  ['weekly','Weekly leaders'], ['after-the-spike','After the spike'], ['executive-summary','Executive summary'], ['growth','The final week'],
   ['taxonomy','Agent categories'], ['choosing-an-agent','Choose a first trial'], ['security','Permissions'], ['languages','Languages'],
   ['comparative-metrics','Compare the numbers'], ['timeline','Sources and history']
 ];
@@ -29,8 +31,8 @@ const comparisons = [
   { need:'Help with two files on my computer', test:'Give each assistant copies of two quotes. Can you pick the folder yourself, ask for a side-by-side comparison, and trace each price to a page?', agents:'AionUi and Atomic Agent', href:'/compare/?a=aionui&b=atomic-agent', source:'AionUi setup guide', url:'https://github.com/iOfficeAI/AionUi/wiki/Getting-Started' },
   { need:'A model I can run on my own machine', test:'Atomic Agent documents running downloadable model weights locally. Hermes also describes a local setup. Check your operating system and available memory before choosing a model. Compare the time to finish your usual task.', agents:'Atomic Agent and Hermes Agent', href:'/compare/?a=atomic-agent&b=hermes', source:'Atomic Agent’s setup and hardware guidance', url:'https://github.com/AtomicBot-ai/atomic-agent' },
 ];
-const title = 'After the spike: OpenClaw ecosystem analysis | Shelldex';
-const description = 'Which agents drew steady interest, and which saw a short burst? Explore daily GitHub star additions, then choose a first task for the agents you want to compare.';
+const title = 'AI agents gaining GitHub stars this week | Shelldex';
+const description = 'See which personal AI agents added the most GitHub stars in the latest seven complete days. Compare the prior week and explore the daily data behind past spikes.';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -48,6 +50,27 @@ const jsonLd = {
           <div>{sections.map(([id,label]) => <a href={'#' + id}>{label}</a>)}</div>
         </details>
       </nav>
+      <section id="weekly">
+        <h1>Which AI agents are gaining GitHub stars?</h1>
+        {weekly.length > 0 ? <>
+          <p>From <time>{weekly[0].start}</time> through <time>{weekly[0].end}</time> UTC, <a href={'/projects/'+weekly[0].slug+'/'}>{weekly[0].name}</a> led with {fmt(weekly[0].current)} additions. It recorded {fmt(weekly[0].previous)} the week before.</p>
+          <figure>
+            <table class="w-full text-right tabular-nums text-sm sm:text-base">
+              <thead><tr><th scope="col" class="text-left">Agent</th><th scope="col">Latest 7 days</th><th scope="col">Prior 7 days</th></tr></thead>
+              <tbody>{weekly.slice(0, 5).map(row => <tr class="border-t border-ledger-border">
+                <th scope="row" class="text-left py-3"><a href={'/projects/'+row.slug+'/'}>{row.name}</a></th>
+                <td class="font-bold">{fmt(row.current)}</td><td>{fmt(row.previous)}</td>
+              </tr>)}</tbody>
+            </table>
+            <figcaption>Top five of {weekly.length} agents with 14 complete days of data. GitHub dates each star still present at collection. These totals exclude stars removed before collection. Star counts alone cannot tell us how many people kept using the software. <a href="/methodology/">How we count</a></figcaption>
+          </figure>
+          <div class="flex flex-wrap gap-4">
+            <a href="/leaderboard/">See the full agent leaderboard →</a>
+            {weekly.slice(0,5).some(row => row.slug === 'langbot' || row.slug === 'astrbot') &&
+              <a href="/compare/astrbot-vs-langbot/">Compare AstrBot and LangBot for group chat →</a>}
+          </div>
+        </> : <p>We need two complete weeks of observations to compare activity.</p>}
+      </section>
       <AfterTheSpike {rows} />
       <section id="executive-summary"><h2>Executive summary</h2>
         <p>Hermes Agent led the study with {fmt(rows[0].total)} additions in 30 days. The next two were {rows[1].name} ({fmt(rows[1].total)}) and {rows[2].name} ({fmt(rows[2].total)}). A spike can help you discover a project. To decide whether to keep it, try a task you can check yourself.</p>

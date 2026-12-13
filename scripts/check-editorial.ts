@@ -5,6 +5,8 @@ import { loadLeaderboard } from '../src/lib/compare';
 import { buildEditorial } from '../src/lib/editorial';
 import { agentFaq } from '../src/lib/agent-faq';
 import { editionRows } from '../src/lib/spike-edition';
+import { comparisonGuides } from '../src/lib/comparison-guides';
+import { weeklyAdditions } from '../src/lib/leaderboard-display';
 import { languageLabel } from '../src/lib/constants';
 
 const projects = await loadProjects();
@@ -52,5 +54,24 @@ for (const language of new Set(projects.map(p => p.language))) {
 const week = plain(analysis.match(/<ol[^>]*class="totals"[^>]*>([\s\S]*?)<\/ol>/)?.[1] ?? '');
 for (const row of editionRows(projects)) {
   assert(week.includes(row.name + ' ' + row.lastWeek.toLocaleString('en-US')), 'Weekly additions drifted for ' + row.name);
+}
+const hub = fs.readFileSync('dist/compare/index.html', 'utf8');
+const sitemap = fs.readFileSync('dist/sitemap-0.xml', 'utf8');
+for (const [pair, guide] of Object.entries(comparisonGuides)) {
+  const href = '/compare/' + pair + '/';
+  assert(sitemap.includes('https://shelldex.com' + href + '</loc>'), pair + ' missing from sitemap');
+  assert.equal(hub.split('href="' + href + '"').length, 2, pair + ' should have one hub link');
+  const html = fs.readFileSync('dist' + href + 'index.html', 'utf8');
+  const md = fs.readFileSync('dist/md/compare/' + pair + '.md', 'utf8');
+  assert(plain(html).includes(guide.trial) && md.includes(guide.trial), pair + ' trial missing');
+  for (const source of guide.sources) assert(html.includes(source.url) && md.includes(source.url), source.url);
+  for (const slug of pair.split('-vs-')) {
+    const profile = fs.readFileSync('dist/projects/' + slug + '/index.html', 'utf8');
+    assert(profile.includes('href="' + href + '"'), slug + ' missing guide link');
+  }
+}
+for (const row of weeklyAdditions(projects, generated).slice(0, 5)) {
+  const expected = [row.name, row.current.toLocaleString('en-US'), row.previous.toLocaleString('en-US')].join(' ');
+  assert(plain(analysis).includes(expected), 'Weekly leader missing: ' + row.name);
 }
 console.log('Editorial checks passed: all FAQ answers match their schema, availability and dates match current data, and chart rows match their sources.');

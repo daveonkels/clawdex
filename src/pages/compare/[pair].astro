@@ -6,6 +6,7 @@ import { loadProjects } from '../../lib/projects';
 import type { Project } from '../../lib/projects';
 import { comparisonHighlights, comparisonRows, generateFAQItems, generateRecommendation, getIndexableComparePairs, getRelatedComparisons, loadLeaderboard } from '../../lib/compare';
 import { choiceNote, quickStartUrl } from '../../lib/agent-choice';
+import { comparisonGuides } from '../../lib/comparison-guides';
 
 export async function getStaticPaths() {
   const projects = await loadProjects();
@@ -26,12 +27,13 @@ const highlights = comparisonHighlights(rows);
 const summary = generateRecommendation(a,b);
 const faqs = generateFAQItems(a,b);
 const title = `${a.name} vs ${b.name}`;
+const guide = comparisonGuides[Astro.params.pair!];
 const base = `https://shelldex.com/compare/${Astro.params.pair}/`;
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   name: title,
-  description: summary,
+  description: guide?.description ?? summary,
   url: base,
   about: [a, b].map(p => ({
     '@type': 'SoftwareApplication', name: p.name, url: `https://shelldex.com/projects/${p.slug}/`,
@@ -48,7 +50,7 @@ const schema = {
   })),
 };
 ---
-<Layout title={title+' | Shelldex'} description={summary} canonicalUrl={base}
+<Layout title={(guide ? title+' — '+guide.topic : title)+' | Shelldex'} description={guide?.description ?? summary} canonicalUrl={base}
   markdownUrl={base.replace('/compare/','/md/compare/').replace(/\/$/,'.md')}
   jsonUrl={base.replace('/compare/','/api/compare/').replace(/\/$/,'.json')}>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
@@ -56,7 +58,21 @@ const schema = {
     <nav aria-label="Breadcrumb" class="text-sm text-ledger-muted mb-5"><a href="/compare/" class="underline">Compare</a> / {title}</nav>
     <h1 class="mb-3">{title}</h1>
     <DataStamp date={generated} />
-    <p class="text-ledger-muted max-w-3xl mt-3">{summary}</p>
+    {!guide && <p class="text-ledger-muted max-w-3xl mt-3">{summary}</p>}
+    <div class="grid sm:grid-cols-2 gap-3 my-6">{[a,b].map(p => <section class="rounded-xl border border-ledger-border bg-ledger-surface p-4">
+      <h2 data-heading="card">{choiceNote(p) ? 'Choose '+p.name+' if…' : 'What '+p.name+' does'}</h2>
+      <p class="text-ledger-muted my-1">{choiceNote(p) ?? p.description}</p>
+      <a class="underline text-sm" href={'/projects/'+p.slug+'/'}>{p.name} profile</a>
+      {quickStartUrl(p) && <a class="underline text-sm ml-4" href={quickStartUrl(p)!}>{p.name} setup ↗</a>}
+    </section>)}</div>
+    {guide && <section aria-labelledby="practical-difference" class="my-8 max-w-3xl">
+      <h2 id="practical-difference" class="mb-3">What is the practical difference?</h2>
+      <p class="text-ledger-muted">{guide.distinction}</p>
+      <h3 class="mt-5 mb-2">Try the same task in both</h3>
+      <p class="text-ledger-muted">{guide.trial}</p>
+      <p class="text-sm text-ledger-faint mt-4">Documentation reviewed <time datetime={guide.reviewed}>{guide.reviewed}</time>. These suggested trials are based on project documentation. Shelldex has not benchmarked the agents.</p>
+      <ul class="mt-2 text-sm">{guide.sources.map(source => <li><a class="underline" href={source.url}>{source.name} ↗</a></li>)}</ul>
+    </section>}
     {highlights.length > 0 && <section aria-label="Differences at a glance" class="grid sm:grid-cols-3 gap-2 mt-6 mb-5">
       {highlights.map(row => <div class="bg-ledger-surface border border-ledger-border rounded-xl py-3 px-4">
         <h2 data-heading="label">{row.label}</h2>
@@ -64,12 +80,6 @@ const schema = {
         <p class="text-sm text-ledger-muted">{row.difference}</p>
       </div>)}
     </section>}
-    <div class="grid sm:grid-cols-2 gap-3 mb-8">{[a,b].map(p => <section class="rounded-xl border border-ledger-border bg-ledger-surface p-4">
-      <h2 data-heading="card">{choiceNote(p) ? 'Choose '+p.name+' if…' : 'What '+p.name+' does'}</h2>
-      <p class="text-ledger-muted my-1">{choiceNote(p) ?? p.description}</p>
-      <a class="underline text-sm" href={'/projects/'+p.slug+'/'}>{p.name} profile</a>
-      {quickStartUrl(p) && <a class="underline text-sm ml-4" href={quickStartUrl(p)!}>Setup guide ↗</a>}
-    </section>)}</div>
     <section aria-labelledby="compare-metrics">
       <h2 id="compare-metrics" class="mb-3">Side by side</h2>
       <div class="max-w-full overflow-x-auto rounded-xl border border-ledger-border bg-ledger-surface" tabindex="0" role="region" aria-label="Side-by-side metrics">

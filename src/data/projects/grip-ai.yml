@@ -1,6 +1,6 @@
 name: Grip AI
 slug: grip-ai
-tagline: "A self-hosted assistant for messaging channels"
+tagline: A self-hosted assistant for messaging channels
 description: Self-hostable Python platform marketed as a lightweight OpenClaw alternative with multi-channel routing and task orchestration.
 language: python
 category:
@@ -29,8 +29,8 @@ github_data:
   latest_release: v1.6.1
   latest_release_date: "2026-05-28T20:05:30Z"
   star_growth_7d: null
-  last_enriched: "2026-11-07T14:55:12.883Z"
-  last_checked: "2026-11-07T14:55:12.883Z"
+  last_enriched: "2026-12-13T02:58:02.054Z"
+  last_checked: "2026-12-13T02:58:02.054Z"
   availability: available
-quick_start: "https://github.com/5unnykum4r/grip-ai#quickstart"
-first_task: "After the setup wizard, send a private test message with three mock errands. Ask it to make an ordered checklist and flag anything that lacks a due date."
+quick_start: https://github.com/5unnykum4r/grip-ai#quickstart
+first_task: After the setup wizard, send a private test message with three mock errands. Ask it to make an ordered checklist and flag anything that lacks a due date.

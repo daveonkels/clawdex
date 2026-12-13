@@ -1,7 +1,7 @@
 name: ZeptoClaw
 slug: zeptoclaw
-tagline: "A Rust assistant with container isolation"
-description: "ZeptoClaw is a Rust assistant with messaging channels and container sandboxing."
+tagline: A Rust assistant with container isolation
+description: ZeptoClaw is a Rust assistant with messaging channels and container sandboxing.
 language: rust
 category:
   - lightweight
@@ -19,21 +19,21 @@ ecosystem_role: reimplementation
 added: 2026-03-20T00:00:00.000Z
 github_data:
   repository_id: 1156147627
-  stars: 654
+  stars: 656
   forks: 98
-  open_issues: 68
+  open_issues: 71
   license: Apache-2.0
   topics:
     - ai
     - ai-assistant
     - open-source
     - rust
-  last_commit: "2026-10-30T08:49:21Z"
+  last_commit: "2026-11-24T07:23:41Z"
   latest_release: v0.9.2
   latest_release_date: "2026-04-07T15:45:01Z"
   star_growth_7d: null
-  last_enriched: "2026-11-07T14:55:12.883Z"
-  last_checked: "2026-11-07T14:55:12.883Z"
+  last_enriched: "2026-12-13T02:58:02.054Z"
+  last_checked: "2026-12-13T02:58:02.054Z"
   availability: available
-quick_start: "https://github.com/qhkm/zeptoclaw#quick-start"
-first_task: "In its terminal chat, put one short checklist in the test workspace and ask which items have deadlines. Have it quote each line and leave the original file alone."
+quick_start: https://github.com/qhkm/zeptoclaw#quick-start
+first_task: In its terminal chat, put one short checklist in the test workspace and ask which items have deadlines. Have it quote each line and leave the original file alone.

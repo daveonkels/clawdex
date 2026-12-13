@@ -1,5 +1,5 @@
 import type { Project } from './projects';
-import { archiveNotice, licenseLabel, modelAccess, projectFocus } from './agent-choice';
+import { archiveNotice, licenseLabel, modelAccess, projectFocus, verifiedSetup } from './agent-choice';
 import dailyActivity from '../data/star-activity.json';
 import { recentStarActivity } from './star-activity.js';
 import { compareWeeklyGrowth } from './editorial';
@@ -209,14 +209,18 @@ export function comparisonRows(a: Project, b: Project, aEntry: LeaderboardEntry 
   function fact(label: string, detail: string, left?: string | null, right?: string | null) {
     if (left || right) rows.push({ label, detail, values: [left || '—', right || '—'] });
   }
+  const leftSetup = verifiedSetup(a);
+  const rightSetup = verifiedSetup(b);
+  fact('Setup option', 'One documented way to get started.', leftSetup.setup, rightSetup.setup);
+  fact('Devices', 'Check the project guide for supported configurations.', leftSetup.devices, rightSetup.devices);
+  fact('Runs on or connects through', 'Choose a device or chat channel you use.', a.platform?.join(', '), b.platform?.join(', '));
+  fact('Model options', 'Check the provider, hardware and billing before setup.', modelAccess(a), modelAccess(b));
   numeric('Stars added in 30 days', 'Counts new stars still present at collection.', additions(a), additions(b), 'added more stars');
   numeric('Open issues + pull requests', 'GitHub counts both kinds of open work together.', a.github_data?.open_issues, b.github_data?.open_issues, 'has fewer open items', true);
   numeric('Health score /100', 'Higher indicates more points under the Shelldex formula.', computeHealthScore(aEntry), computeHealthScore(bEntry), 'scores higher');
   numeric('Stars', 'More stars indicate more bookmarks.', a.github_data?.stars, b.github_data?.stars, 'has more stars');
   numeric('Forks', 'Copies of a repository on GitHub.', a.github_data?.forks, b.github_data?.forks, 'has more forks');
   numeric('Net stars over 7 days', 'Change between two totals measured seven days apart.', a.github_data?.star_growth_7d, b.github_data?.star_growth_7d, 'had the larger net change');
-  fact('Runs on or connects through', 'Choose a device or chat channel you use.', a.platform?.join(', '), b.platform?.join(', '));
-  fact('Model options', 'Check the provider, hardware and billing before setup.', modelAccess(a), modelAccess(b));
   fact('Language', 'Relevant if you want to change the code.', languageLabel[a.language] || a.language, languageLabel[b.language] || b.language);
   fact('MCP tools', 'MCP is a common way to connect an agent to tools.', a.mcp_support ? 'Documented' : null, b.mcp_support ? 'Documented' : null);
   fact('License', 'Check the terms for your intended use.', licenseLabel(a), licenseLabel(b));

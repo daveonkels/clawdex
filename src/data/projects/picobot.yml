@@ -1,7 +1,7 @@
 name: Picobot
 slug: picobot
-tagline: "A Go assistant with memory and messaging support"
-description: "Picobot is a Go assistant with memory, skills and messaging integrations."
+tagline: A Go assistant with memory and messaging support
+description: Picobot is a Go assistant with memory, skills and messaging integrations.
 language: go
 category:
   - lightweight
@@ -20,17 +20,17 @@ ecosystem_role: alternative
 added: 2026-03-20T00:00:00.000Z
 github_data:
   repository_id: 1152268833
-  stars: 1345
-  forks: 168
-  open_issues: 19
+  stars: 1343
+  forks: 167
+  open_issues: 18
   license: MIT
   topics: []
   last_commit: "2026-09-17T18:22:18Z"
   latest_release: v0.3.0
   latest_release_date: "2026-09-17T18:11:38Z"
   star_growth_7d: null
-  last_enriched: "2026-11-07T14:55:12.883Z"
-  last_checked: "2026-11-07T14:55:12.883Z"
+  last_enriched: "2026-12-13T02:58:02.054Z"
+  last_checked: "2026-12-13T02:58:02.054Z"
   availability: available
-quick_start: "https://github.com/louisho5/picobot#quick-start--30-seconds"
-first_task: "In your private bot chat, ask it to remember a made-up packing preference. Return later and ask it to use that preference in a three-item packing list."
+quick_start: https://github.com/louisho5/picobot#quick-start--30-seconds
+first_task: In your private bot chat, ask it to remember a made-up packing preference. Return later and ask it to use that preference in a three-item packing list.

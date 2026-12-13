@@ -1,7 +1,7 @@
 name: Kai
 slug: kai
-tagline: "A personal assistant for phones, desktops and browsers"
-description: "Kai is a personal assistant with apps for phones and computers. It supports memory, reminders and connecting external tools."
+tagline: A personal assistant for phones, desktops and browsers
+description: Kai is a personal assistant with apps for phones and computers. It supports memory, reminders and connecting external tools.
 language: kotlin
 category:
   - mobile
@@ -20,9 +20,9 @@ ecosystem_role: derivative
 added: 2026-03-05T00:00:00.000Z
 github_data:
   repository_id: 909717778
-  stars: 1341
-  forks: 214
-  open_issues: 133
+  stars: 1387
+  forks: 226
+  open_issues: 150
   license: Apache-2.0
   topics:
     - ai
@@ -36,12 +36,12 @@ github_data:
     - litert
     - openai-compatible
     - openclaw
-  last_commit: "2026-11-07T06:09:19Z"
+  last_commit: "2026-12-10T13:30:26Z"
   latest_release: v3.3.0
   latest_release_date: "2026-10-02T20:43:15Z"
   star_growth_7d: null
-  last_enriched: "2026-11-07T14:55:12.883Z"
-  last_checked: "2026-11-07T14:55:12.883Z"
+  last_enriched: "2026-12-13T02:58:02.054Z"
+  last_checked: "2026-12-13T02:58:02.054Z"
   availability: available
-quick_start: "https://github.com/SimonSchubert/Kai#installation"
-first_task: "Ask Kai to make a three-question quiz about a short paragraph you paste into chat. Tap through the answers and compare its scoring with the paragraph."
+quick_start: https://github.com/SimonSchubert/Kai#installation
+first_task: Ask Kai to make a three-question quiz about a short paragraph you paste into chat. Tap through the answers and compare its scoring with the paragraph.

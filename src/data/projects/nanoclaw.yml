@@ -1,7 +1,7 @@
 name: NanoClaw
 slug: nanoclaw
-tagline: "An assistant that runs jobs in containers"
-description: "NanoClaw runs agent jobs in containers. Its documentation describes connecting chat channels and assigning tools to groups."
+tagline: An assistant that runs jobs in containers
+description: NanoClaw runs agent jobs in containers. Its documentation describes connecting chat channels and assigning tools to groups.
 language: typescript
 category:
   - security
@@ -9,7 +9,7 @@ category:
 github: nanocoai/nanoclaw
 status: active
 tier: 1
-highlight: "A group can have its own agent instructions and tools."
+highlight: A group can have its own agent instructions and tools.
 emoji: 🔐
 mentions:
   - type: tweet
@@ -34,28 +34,34 @@ mentions:
     source: VentureBeat
 platform:
   - server
+  - messaging
 requires_llm: true
 mcp_support: true
 ecosystem_role: reimplementation
 added: 2026-02-25T00:00:00.000Z
 github_data:
   repository_id: 1146738089
-  stars: 31091
-  forks: 12667
-  open_issues: 1043
+  stars: 31268
+  forks: 12562
+  open_issues: 1078
   license: MIT
   topics:
     - ai-agents
     - ai-assistant
     - claude-code
     - claude-skills
+    - codex
+    - cursor
+    - docker
     - openclaw
-  last_commit: "2026-11-07T14:30:31Z"
-  latest_release: v2026.10.0
-  latest_release_date: "2026-10-09T11:26:13Z"
+    - opencode
+    - self-hosted
+  last_commit: "2026-12-11T21:24:40Z"
+  latest_release: v2026.11.0
+  latest_release_date: "2026-11-20T18:45:10Z"
   star_growth_7d: null
-  last_enriched: "2026-11-07T14:55:12.883Z"
-  last_checked: "2026-11-07T14:55:12.883Z"
+  last_enriched: "2026-12-13T02:58:02.054Z"
+  last_checked: "2026-12-13T02:58:02.054Z"
   availability: available
-quick_start: "https://github.com/nanocoai/nanoclaw#quick-start"
-first_task: "In a private test group, schedule a short greeting to that named group five minutes from now. Check the run log and whether the message actually appeared."
+quick_start: https://github.com/nanocoai/nanoclaw#quick-start
+first_task: In a private test group, schedule a short greeting to that named group five minutes from now. Check the run log and whether the message actually appeared.

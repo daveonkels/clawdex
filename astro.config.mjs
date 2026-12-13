@@ -7,7 +7,6 @@ import { INDEXABLE_ALTERNATIVE_SLUGS } from './src/lib/seo-sets.js';
 
 const sitemapProjects = await loadProjects();
 const indexableCompareSlugs = getIndexableCompareSlugSet(sitemapProjects);
-const sitemapBuildTime = new Date().toISOString();
 
 export default defineConfig({
   site: 'https://shelldex.com',
@@ -37,7 +36,8 @@ export default defineConfig({
       },
       priority: 0.7,
       serialize(item) {
-        item.lastmod = sitemapBuildTime;
+        // A rebuild is not a significant content update. Omit lastmod until
+        // page-specific editorial and metric changes can be tracked reliably.
 
         // Editorial pages get highest priority
         if (item.url.includes('/analysis') || item.url.includes('/faq') || item.url.includes('/best-alternatives')) {

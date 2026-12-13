@@ -27,8 +27,8 @@ github_data:
   latest_release: 0.1.0
   latest_release_date: "2026-02-22T17:20:21Z"
   star_growth_7d: null
-  last_enriched: "2026-11-07T14:55:12.883Z"
-  last_checked: "2026-11-07T14:55:12.883Z"
+  last_enriched: "2026-12-13T02:58:02.054Z"
+  last_checked: "2026-12-13T02:58:02.054Z"
   availability: available
-quick_start: "https://github.com/openconstruct/freeclaw#install"
-first_task: "Put a sample packing list in its workspace. Ask it to read the file and list duplicates, keeping the original untouched."
+quick_start: https://github.com/openconstruct/freeclaw#install
+first_task: Put a sample packing list in its workspace. Ask it to read the file and list duplicates, keeping the original untouched.

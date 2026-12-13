@@ -1,7 +1,7 @@
 name: AstrBot
 slug: astrbot
-tagline: "An agent for group chats and messaging channels"
-description: Multi-platform chatbot infra integrating LLMs, plugins, and AI features across messaging platforms
+tagline: An agent for group chats and messaging channels
+description: AstrBot connects a self-hosted AI agent to group chats. You choose a model, connect a messaging platform and decide which tools the agent can use.
 language: python
 category:
   - messaging
@@ -20,9 +20,9 @@ ecosystem_role: alternative
 added: 2026-02-25T00:00:00.000Z
 github_data:
   repository_id: 575865240
-  stars: 46345
-  forks: 3409
-  open_issues: 1168
+  stars: 48347
+  forks: 3795
+  open_issues: 1395
   license: AGPL-3.0
   topics:
     - agent
@@ -42,12 +42,12 @@ github_data:
     - qq
     - qqbot
     - telegram
-  last_commit: "2026-11-05T09:21:36Z"
-  latest_release: v4.29.4
-  latest_release_date: "2026-10-31T11:59:34Z"
+  last_commit: "2026-12-13T01:57:12Z"
+  latest_release: v4.30.4
+  latest_release_date: "2026-12-09T15:52:33Z"
   star_growth_7d: null
-  last_enriched: "2026-11-07T14:55:12.883Z"
-  last_checked: "2026-11-07T14:55:12.883Z"
+  last_enriched: "2026-12-13T02:58:02.054Z"
+  last_checked: "2026-12-13T02:58:02.054Z"
   availability: available
-quick_start: "https://github.com/AstrBotDevs/AstrBot#quick-start"
-first_task: "In a private test chat, paste a club announcement and its correction. Ask for the final meeting time and a draft message explaining what changed. Check the draft before sharing it."
+quick_start: https://docs.astrbot.app/en/deploy/astrbot/docker.html
+first_task: In a private test chat, paste a club announcement and its correction. Ask for the final meeting time and a draft message explaining what changed. Check the draft before sharing it.
