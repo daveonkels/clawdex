@@ -15,7 +15,7 @@
         type: 'object',
         properties: {
           query: { type: 'string', description: 'Free-text search (case-insensitive)' },
-          language: { type: 'string', description: 'Filter to one language slug (rust, python, typescript, go, c, bash, zig, javascript, kotlin, multi)' },
+          language: { type: 'string', description: 'Filter to one language slug (rust, python, typescript, go, c, bash, zig, javascript, kotlin, swift, multi)' },
           limit: { type: 'integer', default: 20, minimum: 1, maximum: 100 }
         }
       },

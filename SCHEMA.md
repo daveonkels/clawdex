@@ -15,7 +15,7 @@ Only runnable AI agents belong in Shelldex. A user must be able to give the ship
 | `slug`        | `string`   | URL-safe identifier (used in `/projects/{slug}`)              |
 | `tagline`     | `string`   | One-line pitch (shown on cards)                               |
 | `description` | `string`   | Longer description (1–3 sentences)                            |
-| `language`    | `string`   | Primary language — one of: `typescript`, `rust`, `python`, `go`, `c`, `bash`, `zig`, `javascript`, `kotlin`, `multi` |
+| `language`    | `string`   | Primary language — one of: `typescript`, `rust`, `python`, `go`, `c`, `bash`, `zig`, `javascript`, `kotlin`, `swift`, `multi` |
 | `category`    | `string[]` | One or more categories (e.g. `[security, lightweight]`)       |
 | `status`      | `string`   | One of: `active`, `experimental`, `archived`                  |
 | `highlight`   | `string`   | Key selling point or notable metric                           |

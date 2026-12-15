@@ -1,0 +1,54 @@
+name: Swift Claw
+slug: swift-claw
+tagline: A self-hosted personal AI assistant in one Swift binary
+description: >-
+  Swift Claw runs as a single Swift daemon on macOS or Linux, keeping its
+  persistent state on hardware you own. From Telegram, you can optionally
+  delegate approved coding tasks to a local Codex installation. Its scheduled
+  tasks can learn from feedback when you enable that option.
+language: swift
+category:
+  - self-hosted
+  - lightweight
+github: ivan-magda/swift-claw
+website: https://swift-claw.ivanmagda.dev/
+quick_start: https://github.com/ivan-magda/swift-claw#quick-start
+first_task: >-
+  Ask it to remember that you prefer three-bullet digests. Start a new
+  conversation, then ask what format you prefer and check that it recalls
+  your answer.
+status: active
+tier: 3
+highlight: One Swift binary with local memory and scheduled tasks that can learn from feedback
+emoji: 🦅
+platform:
+  - server
+  - messaging
+requires_llm: true
+mcp_support: true
+ecosystem_role: alternative
+added: 2026-12-15
+github_data:
+  repository_id: 1272465145
+  stars: 18
+  forks: 3
+  open_issues: 10
+  license: MIT
+  topics:
+    - ai
+    - ai-agent
+    - ai-assistant
+    - llm
+    - local-ai
+    - personal-assistant
+    - self-hosted
+    - self-hosted-ai
+    - swift
+    - telegram
+  last_commit: "2026-12-15T02:08:09Z"
+  latest_release: v0.16.6
+  latest_release_date: "2026-12-06T11:56:09Z"
+  star_growth_7d: null
+  last_enriched: "2026-12-15T05:41:13.556Z"
+  last_checked: "2026-12-15T05:41:13.556Z"
+  availability: available

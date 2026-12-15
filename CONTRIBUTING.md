@@ -18,7 +18,7 @@ name: Your Project
 slug: your-project
 tagline: "A short catchy description"
 description: "A longer description of what this project does"
-language: rust          # typescript | rust | python | go | c | bash | zig | javascript | kotlin | multi
+language: rust          # typescript | rust | python | go | c | bash | zig | javascript | kotlin | swift | multi
 category:
   - security
   - lightweight
