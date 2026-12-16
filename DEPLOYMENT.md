@@ -211,6 +211,27 @@ Verify all 54 projects (or the current registry count) appear, enrichment dates
 are current, and project/leaderboard counts agree. Record the prior version before
 publishing. To roll back, run `pnpm exec wrangler rollback <version-id>`.
 
+## Live redirect checks
+
+After Wrangler publishes, both `pnpm run deploy` and `pnpm run deploy:redirect`
+run `pnpm run check:redirects`. The refresh deployment inherits the same check.
+Dry runs skip it. Run the check on its own to verify production without publishing.
+
+- Twenty requests cover HTTP and HTTPS on both legacy domains. Each must
+  return a 301 to the exact Shelldex path and encoded query, then a 200.
+- GitHub checks cover the repository, issue list, issues 6 and 7, pull request 8,
+  contributor guide and both submission templates. The login redirect must
+  preserve the selected template. Use an HTML Accept header when reproducing
+  issue requests. GitHub can return 404 for the default wildcard header.
+- The GitHub API must retain repository ID 1166963227 and resolve issue 7
+  to Shelldex. Both public Git URLs must advertise the same HEAD.
+
+Each failed check retries once. A persistent failure exits nonzero and reports
+the affected URL or Git check. The deployment is already live and there is no
+automatic rollback. Check the reported destination and rerun the standalone
+command before deciding whether a Worker rollback would help. Keep the old
+GitHub name unused so GitHub continues to redirect it.
+
 ## Dependency setup
 
 If dependencies are missing, use only `sfw pnpm install --frozen-lockfile` under
