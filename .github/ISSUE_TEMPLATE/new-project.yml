@@ -39,6 +39,7 @@ body:
         - Bash
         - JavaScript
         - Kotlin
+        - Swift
         - Zig
         - Multi / Other
     validations:

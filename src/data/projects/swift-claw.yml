@@ -1,25 +1,25 @@
 name: Swift Claw
 slug: swift-claw
-tagline: A self-hosted personal AI assistant in one Swift binary
+tagline: A self-hosted Telegram assistant written in Swift
 description: >-
-  Swift Claw runs as a single Swift daemon on macOS or Linux, keeping its
-  persistent state on hardware you own. From Telegram, you can optionally
-  delegate approved coding tasks to a local Codex installation. Its scheduled
-  tasks can learn from feedback when you enable that option.
+  Swift Claw runs as a single binary on macOS or Linux. Ask it in Telegram
+  to remember preferences, fetch web pages or send a weekday digest.
+  With learning enabled, you can correct a digest and review how the next
+  few runs use your feedback.
 language: swift
 category:
   - self-hosted
   - lightweight
 github: ivan-magda/swift-claw
 website: https://swift-claw.ivanmagda.dev/
-quick_start: https://github.com/ivan-magda/swift-claw#quick-start
+quick_start: https://github.com/ivan-magda/swift-claw/blob/main/docs/GETTING_STARTED.md
 first_task: >-
-  Ask it to remember that you prefer three-bullet digests. Start a new
-  conversation, then ask what format you prefer and check that it recalls
-  your answer.
+  Ask Swift Claw to remember that you prefer three-bullet digests.
+  Confirm the memory, send /new in Telegram, then ask which digest
+  format you prefer.
 status: active
 tier: 3
-highlight: One Swift binary with local memory and scheduled tasks that can learn from feedback
+highlight: Try a correction on future digests and undo it from Telegram with /learning.
 emoji: 🦅
 platform:
   - server
@@ -27,7 +27,7 @@ platform:
 requires_llm: true
 mcp_support: true
 ecosystem_role: alternative
-added: 2026-12-15
+added: 2026-12-16
 github_data:
   repository_id: 1272465145
   stars: 18
