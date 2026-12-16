@@ -6,7 +6,7 @@
 
 import { getProjectMomentum } from './momentum.js';
 
-const MAX_INDEXABLE_COMPARE_PAGES = 82;
+const MAX_INDEXABLE_COMPARE_PAGES = 83;
 const TOP_PROJECT_POOL = 12;
 const OPENCLAW_PAIR_RESERVE = 24;
 const MOMENTUM_PROJECT_POOL = 8;

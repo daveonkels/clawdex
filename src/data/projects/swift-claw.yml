@@ -27,7 +27,7 @@ platform:
 requires_llm: true
 mcp_support: true
 ecosystem_role: alternative
-added: 2026-12-16
+added: "2026-12-16"
 github_data:
   repository_id: 1272465145
   stars: 18

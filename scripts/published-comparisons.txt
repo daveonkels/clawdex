@@ -75,6 +75,7 @@ openclaw-vs-qwenpaw
 openclaw-vs-rt-claw
 openclaw-vs-secure-openclaw
 openclaw-vs-spacebot
+openclaw-vs-swift-claw
 openclaw-vs-tinyclaw
 openclaw-vs-zclaw
 openclaw-vs-zeptoclaw
