@@ -4,7 +4,7 @@ Thanks for helping catalog the crustacean ecosystem! 🦞
 
 ## Adding a Project
 
-Use the [suggestion form](https://github.com/daveonkels/clawdex/issues/new?template=new-project.yml) to send a setup link and a first task. To contribute the catalog record directly:
+Use the [suggestion form](https://github.com/daveonkels/shelldex/issues/new?template=new-project.yml) to send a setup link and a first task. To contribute the catalog record directly:
 
 1. Fork this repo
 2. Create `src/data/projects/your-project.yml` using the template below
@@ -51,7 +51,7 @@ Link to upstream runnable code or a quick start in the submission, and give an e
 
 ## Updating an Existing Entry
 
-Edit the relevant `.yml` file and open a PR, or [file an issue](https://github.com/daveonkels/clawdex/issues/new?template=update.yml).
+Edit the relevant `.yml` file and open a PR, or [file an issue](https://github.com/daveonkels/shelldex/issues/new?template=update.yml).
 
 ## Development
 

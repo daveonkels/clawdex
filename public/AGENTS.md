@@ -3,7 +3,7 @@
 > Shelldex lists runnable AI agents like OpenClaw and Hermes Agent. Tools that extend, host or manage other agents are excluded. This file is the directory of every agent-facing resource the site exposes. If you are an AI agent, start here.
 
 Human homepage: <https://shelldex.com/>
-Source: <https://github.com/daveonkels/clawdex>
+Source: <https://github.com/daveonkels/shelldex>
 Licensing: content CC-BY-4.0, code MIT
 Contact: hello@shelldex.com
 

@@ -63,4 +63,4 @@ Shelldex is built for both humans and agents. All data is available as JSON, Mar
 - Inspired by OpenClaw by Peter Steinberger
 - Formerly known as Clawdex (theclawdex.com)
 - Built with Astro and Tailwind CSS
-- Registry content is openly licensed; source: https://github.com/daveonkels/clawdex
+- Registry content is openly licensed; source: https://github.com/daveonkels/shelldex
